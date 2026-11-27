@@ -65,3 +65,8 @@ xelatex modelo && bibtex modelo && xelatex modelo && xelatex modelo
 ## Evidências
 
 Cada pasta em `docs/evidencias/` corresponde a uma rodada de ensaios e traz um manifesto SHA-256. Os dados usados são fictícios. Alguns arquivos foram editados para a publicação; veja `docs/evidencias/LEIA-ME-PUBLICACAO.txt`.
+
+## Licença
+
+O código deste repositório é distribuído sob a licença MIT (arquivo `LICENSE`). A classe LaTeX em `docs/TCC___UFJF___Giovanni_Almeida___202465035C/` é o modelo de monografia da UFJF e mantém a licença própria, incluída naquela pasta.
+
