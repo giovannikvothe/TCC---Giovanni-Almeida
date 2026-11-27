@@ -1,0 +1,99 @@
+{
+  "started_utc": "2026-11-19T18:51:05.332251+00:00",
+  "updated_utc": "2026-11-19T19:00:41.196487+00:00",
+  "boundary_utc": "2026-11-19T19:00:00+00:00",
+  "cases": [
+    {
+      "case": "ttls-first",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "started_utc": "2026-11-19T18:51:05.443545+00:00",
+      "ended_utc": "2026-11-19T18:51:05.548369+00:00",
+      "offset_from_boundary_seconds": -534.556455,
+      "protocol": "TTLS/PAP",
+      "stored_rows": 1
+    },
+    {
+      "case": "ttls-replay",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "started_utc": "2026-11-19T18:51:05.549447+00:00",
+      "ended_utc": "2026-11-19T18:51:06.642428+00:00",
+      "offset_from_boundary_seconds": -534.450553,
+      "protocol": "TTLS/PAP",
+      "stored_rows": 1
+    },
+    {
+      "case": "future-before-grace",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "started_utc": "2026-11-19T18:59:20.000140+00:00",
+      "ended_utc": "2026-11-19T18:59:21.183454+00:00",
+      "offset_from_boundary_seconds": -39.99986,
+      "protocol": "RADIUS/PAP",
+      "stored_rows": 0
+    },
+    {
+      "case": "future-inside-grace",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "started_utc": "2026-11-19T18:59:40.000116+00:00",
+      "ended_utc": "2026-11-19T18:59:40.095459+00:00",
+      "offset_from_boundary_seconds": -19.999884,
+      "protocol": "RADIUS/PAP",
+      "stored_rows": 1
+    },
+    {
+      "case": "ttls-new-window",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "started_utc": "2026-11-19T19:00:02.000250+00:00",
+      "ended_utc": "2026-11-19T19:00:02.095259+00:00",
+      "offset_from_boundary_seconds": 2.00025,
+      "protocol": "TTLS/PAP",
+      "stored_rows": 1
+    },
+    {
+      "case": "ttls-new-window-replay",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "started_utc": "2026-11-19T19:00:02.096332+00:00",
+      "ended_utc": "2026-11-19T19:00:03.186257+00:00",
+      "offset_from_boundary_seconds": 2.096332,
+      "protocol": "TTLS/PAP",
+      "stored_rows": 1
+    },
+    {
+      "case": "untouched-old-expired",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "started_utc": "2026-11-19T19:00:40.000120+00:00",
+      "ended_utc": "2026-11-19T19:00:41.093065+00:00",
+      "offset_from_boundary_seconds": 40.00012,
+      "protocol": "RADIUS/PAP",
+      "stored_rows": 0
+    },
+    {
+      "case": "fresh-current-control",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "started_utc": "2026-11-19T19:00:41.094503+00:00",
+      "ended_utc": "2026-11-19T19:00:41.188103+00:00",
+      "offset_from_boundary_seconds": 41.094503,
+      "protocol": "RADIUS/PAP",
+      "stored_rows": 1
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "elapsed_monotonic_seconds": 575.864,
+  "scope": "real system clock, loopback PAP and TTLS; no physical Wi-Fi"
+}

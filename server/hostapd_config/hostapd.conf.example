@@ -1,0 +1,62 @@
+# Configuração exemplo do hostapd para WPA2-Enterprise
+#
+# Este é um arquivo de exemplo. Ajuste conforme seu ambiente.
+#
+# Para usar:
+# 1. Copie para /etc/hostapd/hostapd.conf
+# 2. Ajuste interface, SSID e servidor RADIUS externo com EAP-TTLS configurado.
+# 3. Inicie: sudo hostapd /etc/hostapd/hostapd.conf
+
+# Interface Wi-Fi (ajuste conforme sua interface)
+interface=wlan0
+
+# Driver (ajuste conforme necessário - nl80211 é comum)
+driver=nl80211
+
+# SSID da rede
+ssid=UFJF-WiFi-Token-Test
+
+# Modo (a = 802.11a, g = 802.11g, n = 802.11n)
+hw_mode=g
+channel=6
+
+# WPA2-Enterprise (IEEE 802.1X)
+wpa=2
+wpa_key_mgmt=WPA-EAP
+wpa_pairwise=CCMP
+rsn_pairwise=CCMP
+
+# IEEE 802.1X
+ieee8021x=1
+eapol_version=2
+
+# Autenticação
+auth_algs=1
+
+# Servidor RADIUS
+# Porta 1812 do servidor EAP externo, nunca o listener PAP 18130.
+auth_server_addr=127.0.0.1
+auth_server_port=1812
+auth_server_shared_secret=testing123
+
+# Accounting (opcional)
+acct_server_addr=127.0.0.1
+acct_server_port=1813
+acct_server_shared_secret=testing123
+
+# Com RADIUS externo, configure certificados no FreeRADIUS.
+# O cliente deve confiar na CA e verificar o nome do servidor.
+# Este arquivo nao configura EAP nem certificados no servidor remoto.
+
+# Logging
+logger_syslog=-1
+logger_syslog_level=2
+logger_stdout=-1
+logger_stdout_level=2
+
+# Outras configurações
+macaddr_acl=0
+# Arquivos de ACL somente se forem criados e uma politica for definida.
+# accept_mac_file=/etc/hostapd/accept
+# deny_mac_file=/etc/hostapd/deny
+

@@ -1,0 +1,14 @@
+{
+  "recordedUtc": "2026-11-14T17:06:36.1169539Z",
+  "model": "SM-S911B",
+  "android": "16",
+  "api": "36",
+  "automaticTime": "1",
+  "deviceUtc": "2026-11-14T17:06:38Z",
+  "localApkSha256": "E074362A1EF33F614A02A4E282B3F323CB14272B4FED4763BA5FB83DDA18F803",
+  "package": "br.ufjf.wifitoken",
+  "versionName": "1.0.1",
+  "versionCode": 2,
+  "installedApkSha256": "e074362a1ef33f614a02a4e282b3f323cb14272b4fed4763ba5fb83dda18f803",
+  "installedMatchesLocal": true
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-21",
+  "wsl_networking_before": "NAT, no .wslconfig",
+  "wsl_networking_after": "mirrored, firewall=true",
+  "server_ipv4": "192.168.0.241",
+  "authorized_radius_client": "192.168.0.1",
+  "radius_udp_port": 1812,
+  "firewall_rule": "TCC-RADIUS-AP-20261121",
+  "radius_systemd_unit": "tcc-radius-physical-20261121.service",
+  "guest_ssid_before": "disabled",
+  "guest_ssid_planned": "CLARO_7C127C-IoT",
+  "modem_apply": "confirmed saved in browser; WPA2-Enterprise, rekey 3600, server 192.168.0.241:1812; guest SSID observed by Android scan",
+  "wifi_ca_install": "confirmed by Samsung UI: O certificado de Wi-Fi foi instalado; alias tcc lab; 2026-11-21",
+  "ca_file": "TCC-Lab-CA-20261119.crt",
+  "physical_authentication_result": "L08 confirmed: EAP-TTLS TLS1.2 Access-Accept, one token consumption for fictional identity, Samsung connected to guest SSID with 192.168.0.102; 5/5 gateway ICMP replies over wlan0",
+  "rollback": "Disable only the guest SSID; stop the named systemd unit; remove the named Hyper-V rule with disable_physical_firewall.ps1; remove only the lab Wi-Fi profile and certificate. Restore absence of .wslconfig only if still identical to the test configuration, then restart WSL."
+}

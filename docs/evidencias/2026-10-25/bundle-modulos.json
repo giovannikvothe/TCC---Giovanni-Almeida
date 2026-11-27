@@ -1,0 +1,38 @@
+{
+  "sourceCount": 611,
+  "modules": {
+    "node-forge": [],
+    "zod": [],
+    "shell-quote": [],
+    "expo-secure-store": [
+      "/node_modules/expo-secure-store/build/SecureStore.js",
+      "/node_modules/expo-secure-store/build/ExpoSecureStore.js"
+    ],
+    "expo-crypto": [
+      "/node_modules/expo-crypto/build/Crypto.js",
+      "/node_modules/expo-crypto/build/Crypto.types.js",
+      "/node_modules/expo-crypto/build/ExpoCrypto.js",
+      "/node_modules/expo-crypto/build/aes/index.js",
+      "/node_modules/expo-crypto/build/aes/ExpoCryptoAES.js",
+      "/node_modules/expo-crypto/build/aes/web-utils.js",
+      "/node_modules/expo-crypto/build/aes/aes.types.js"
+    ],
+    "expo-clipboard": [
+      "/node_modules/expo-clipboard/build/Clipboard.js",
+      "/node_modules/expo-clipboard/build/ExpoClipboard.js",
+      "/node_modules/expo-clipboard/build/Clipboard.types.js",
+      "/node_modules/expo-clipboard/build/ClipboardPasteButton.js",
+      "/node_modules/expo-clipboard/build/ExpoClipboardPasteButton.js"
+    ],
+    "react-native-safe-area-context": [
+      "/node_modules/react-native-safe-area-context/src/index.tsx",
+      "/node_modules/react-native-safe-area-context/src/SafeAreaContext.tsx",
+      "/node_modules/react-native-safe-area-context/src/NativeSafeAreaProvider.tsx",
+      "/node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaProvider.ts",
+      "/node_modules/react-native-safe-area-context/src/SafeAreaView.tsx",
+      "/node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaView.ts",
+      "/node_modules/react-native-safe-area-context/src/InitialWindow.native.ts",
+      "/node_modules/react-native-safe-area-context/src/specs/NativeSafeAreaContext.ts"
+    ]
+  }
+}

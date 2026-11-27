@@ -1,0 +1,22 @@
+(0) Received Access-Request Id 0 from 192.168.0.1:41338 to 192.168.0.241:1812 length 217
+(0) Sent Access-Challenge Id 0 from 192.168.0.241:1812 to 192.168.0.1:41338 length 64
+(1) Received Access-Request Id 1 from 192.168.0.1:41338 to 192.168.0.241:1812 length 358
+(1) Sent Access-Challenge Id 1 from 192.168.0.241:1812 to 192.168.0.1:41338 length 1086
+(2) Received Access-Request Id 2 from 192.168.0.1:41338 to 192.168.0.241:1812 length 227
+(2) Sent Access-Challenge Id 2 from 192.168.0.241:1812 to 192.168.0.1:41338 length 1086
+(3) Received Access-Request Id 3 from 192.168.0.1:41338 to 192.168.0.241:1812 length 227
+(3) Sent Access-Challenge Id 3 from 192.168.0.241:1812 to 192.168.0.1:41338 length 141
+(4) Received Access-Request Id 4 from 192.168.0.1:41338 to 192.168.0.241:1812 length 353
+(4) eap_ttls: (TLS) TTLS - send TLS 1.2 ChangeCipherSpec
+(4) eap_ttls: (TLS) TTLS - Connection Established
+(4) eap_ttls:   TLS-Session-Cipher-Suite = "ECDHE-RSA-AES128-GCM-SHA256"
+(4) eap_ttls:   TLS-Session-Version = "TLS 1.2"
+(4)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 ChangeCipherSpec"
+(4)   TLS-Session-Cipher-Suite = "ECDHE-RSA-AES128-GCM-SHA256"
+(4)   TLS-Session-Version = "TLS 1.2"
+(4) Sent Access-Challenge Id 4 from 192.168.0.241:1812 to 192.168.0.1:41338 length 119
+(5) Received Access-Request Id 5 from 192.168.0.1:41338 to 192.168.0.241:1812 length 348
+(5)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 ChangeCipherSpec"
+(5)   &session-state:TLS-Session-Cipher-Suite = "ECDHE-RSA-AES128-GCM-SHA256"
+(5)   &session-state:TLS-Session-Version = "TLS 1.2"
+(5) Sent Access-Accept Id 5 from 192.168.0.241:1812 to 192.168.0.1:41338 length 185

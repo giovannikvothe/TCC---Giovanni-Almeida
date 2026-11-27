@@ -1,0 +1,19 @@
+﻿{
+    "ensaio":  "E2E-2026-11-27",
+    "coletado_utc":  "2026-11-27T15:33:53Z",
+    "escopo":  "Primeiro acesso Wi-Fi fisico com APK 1.0.2; reconexao e confianca negativa nao executadas nesta coleta",
+    "aparelho":  "Samsung SM-S911B, Android 16, app br.ufjf.wifitoken 1.0.2",
+    "rede":  "CLARO_7C127C-IoT (WPA2-Enterprise), AP 192.168.0.1, RADIUS 192.168.0.241:1812",
+    "perfil":  "EAP-TTLS, fase 2 PAP, CA tcc lab, dominio radius.tcc.test, TLS minimo 1.2, identidade ficticia 205003010",
+    "token":  {
+                  "janela_utc":  "2026-11-27T15:30:00Z",
+                  "exibido_no_app_coincide_com_python":  true,
+                  "impressao_sha256_prefixo":  "3435a31f8a2a"
+              },
+    "banco_utc":  "205003010\t2026-11-27 15:33:10\t2026-11-27 15:40:30\t3435a31f8a2a",
+    "impressao_no_banco_coincide":  true,
+    "radius_log":  "radius.log sem linhas novas entre 12:30 e 12:39 locais (o servico nao registra aceites; rejeicoes seriam registradas)",
+    "linhas_log_no_intervalo":  0,
+    "celular":  "Conectado ao SSID, Supplicant state COMPLETED, IPv4 192.168.0.102/24 em wlan0, 5/5 respostas ICMP do gateway por wlan0",
+    "operador":  "Perfil Wi-Fi preenchido por automacao (adb), exceto a senha: token colado e conexao iniciada manualmente pelo autor"
+}

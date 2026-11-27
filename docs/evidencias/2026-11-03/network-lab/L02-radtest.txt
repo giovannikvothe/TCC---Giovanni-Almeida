@@ -1,0 +1,10 @@
+Sent Access-Request Id 158 from 0.0.0.0:57716 to 127.0.0.1:18130 length 130
+	User-Name = "813879361382"
+[sensitive line removed]
+	NAS-IP-Address = 127.0.1.1
+	NAS-Port = 0
+	Message-Authenticator = 0x00
+[sensitive line removed]
+Received Access-Accept Id 158 from 127.0.0.1:18130 to 127.0.0.1:57716 length 52
+	Message-Authenticator = [hex value masked]
+	Reply-Message = "Token valido"

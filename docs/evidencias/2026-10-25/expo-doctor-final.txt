@@ -1,0 +1,31 @@
+expo-doctor: v1.21.5
+Running 21 checks on your project...
+✔ Check for common project setup issues
+✔ Check that local environment files are not committed
+✔ Check package.json for common issues
+✔ Check Expo config for common issues
+✔ Check for overridden dependencies
+✔ Check for Expo SDK versions affected by Hermes V1 regressions
+✔ Check for lock file
+✔ Check dependencies for packages that should not be installed directly
+✔ Check for issues with Metro config
+✔ Check npm/yarn versions
+✔ Check native tooling versions
+✔ Check if the project meets version requirements for submission to app stores
+✖ Check for app config fields that may not be synced in a non-CNG project
+✔ Check Expo config (app.json/ app.config.js) schema
+✔ Check that required peer dependencies are installed
+✔ Check that packages match versions required by installed Expo SDK
+✔ Check that no duplicate dependencies are installed
+✔ Validate packages against React Native Directory package metadata
+✔ Check that native modules do not use incompatible support packages
+✔ Check that @expo/vector-icons package is not installed together with other potentially conflicting icon packages.
+✔ Check for legacy global CLI installed locally
+
+20/21 checks passed. 1 checks failed. Possible issues detected:
+
+✖ Check for app config fields that may not be synced in a non-CNG project
+This project contains native project folders but also has native configuration properties in app.json, indicating it is configured to use Prebuild. When the android/ios folders are present, if you don't run prebuild in your build pipeline, the following properties will not be synced: orientation, userInterfaceStyle, android, plugins. 
+
+
+1 check failed, indicating possible issues with the project.

@@ -1,0 +1,8 @@
+Sent Access-Request Id 132 from 0.0.0.0:38975 to 127.0.0.1:18130 length 70
+[sensitive line removed]
+	Message-Authenticator = 0x00
+	User-Name = "872108851813"
+[sensitive line removed]
+Received Access-Reject Id 132 from 127.0.0.1:18130 to 127.0.0.1:38975 length 38
+	Message-Authenticator = [hex value masked]
+(0) -: Expected Access-Accept got Access-Reject

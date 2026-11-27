@@ -1,0 +1,13 @@
+server ttls-lab {
+ listen {
+  type = auth
+  ipaddr = 127.0.0.1
+  port = 1812
+ }
+ authorize {
+  eap
+ }
+ authenticate {
+  eap
+ }
+}

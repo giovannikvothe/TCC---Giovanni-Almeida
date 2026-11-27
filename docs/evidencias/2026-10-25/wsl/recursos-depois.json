@@ -1,0 +1,12 @@
+﻿[
+    {
+        "FeatureName":  "VirtualMachinePlatform",
+        "State":  2,
+        "RestartRequired":  1
+    },
+    {
+        "FeatureName":  "Microsoft-Windows-Subsystem-Linux",
+        "State":  0,
+        "RestartRequired":  1
+    }
+]

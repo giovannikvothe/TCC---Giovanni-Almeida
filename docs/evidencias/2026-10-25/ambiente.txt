@@ -1,0 +1,17 @@
+Data local: 2026-10-25; fuso America/Sao_Paulo
+Build: C:\tccapk-20261025
+Sistema: Windows 11 Pro 10.0.26200
+Placa: Gigabyte B550M DS3H
+Memoria fisica: 34277670912 bytes
+Node:
+v24.18.0
+11.16.0
+openjdk version "17.0.19" 2026-04-21 LTS
+OpenJDK Runtime Environment Microsoft-13877129 (build 17.0.19+10-LTS)
+OpenJDK 64-Bit Server VM Microsoft-13877129 (build 17.0.19+10-LTS, mixed mode, sharing)
+Python 3.12.10
+Android Debug Bridge version 1.0.41
+Version 37.0.0-14910828
+Installed as C:\Users\Giova\AppData\Local\Android\Sdk\platform-tools\adb.exe
+Running on Windows 10.0.26200
+e14d92c863640ac0cd004ad137f93a97cda4c4fe

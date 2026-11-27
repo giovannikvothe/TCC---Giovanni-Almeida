@@ -1,0 +1,6 @@
+subject=CN=radius.tcc.test
+issuer=CN=TCC Isolated Lab CA
+notBefore=Nov 19 18:47:20 2026 GMT
+notAfter=Dec 19 18:47:20 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:radius.tcc.test

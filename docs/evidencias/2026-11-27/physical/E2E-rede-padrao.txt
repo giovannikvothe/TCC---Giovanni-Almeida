@@ -1,0 +1,2 @@
+﻿Active default network: 131
+    mDataConnectionState=0

@@ -1,0 +1,663 @@
+Reading configuration file '/opt/wifi-token/lab/run-20261119T184726Z/L09-wrong-ca-corrected.conf'
+Line: 1 - start of a new network block
+key_mgmt: 0x1
+[sensitive line removed]
+[sensitive line removed]
+[hex dump removed]
+[hex dump removed]
+[sensitive line removed]
+[hex dump removed]
+[sensitive line removed]
+[hex dump removed]
+[hex dump removed]
+[hex dump removed]
+[hex dump removed]
+[sensitive line removed]
+[hex dump removed]
+[hex dump removed]
+[sensitive line removed]
+[hex dump removed]
+[sensitive line removed]
+[hex dump removed]
+eapol_flags=0 (0x0)
+Priority group 0
+   id=0 ssid=''
+Authentication server 127.0.0.1:1812
+RADIUS local address: 127.0.0.1:48281
+ENGINE: Loading builtin engines
+ENGINE: Loading builtin engines
+EAPOL: SUPP_PAE entering state DISCONNECTED
+EAPOL: KEY_RX entering state NO_KEY_RECEIVE
+EAPOL: SUPP_BE entering state INITIALIZE
+EAP: EAP entering state DISABLED
+EAPOL: External notification - portValid=0
+EAPOL: External notification - portEnabled=1
+EAPOL: SUPP_PAE entering state CONNECTING
+EAPOL: SUPP_BE entering state IDLE
+EAP: EAP entering state INITIALIZE
+EAP: EAP entering state IDLE
+Sending fake EAP-Request-Identity
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_PAE entering state RESTART
+EAP: EAP entering state INITIALIZE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_PAE entering state AUTHENTICATING
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=26 method=1 vendor=0 vendorMethod=0
+EAP: EAP entering state IDENTITY
+CTRL-EVENT-EAP-STARTED EAP authentication started
+EAP: Status notification: started (param=)
+[sensitive line removed]
+[sensitive line removed]
+[hex dump removed]
+[hex dump removed]
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=23)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+[sensitive line removed]
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=0 length=150
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=25
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 64 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=0 length=64
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=8
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=27 len=6) from RADIUS server: EAP-Request-TTLS (21)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=27 method=21 vendor=0 vendorMethod=0
+EAP: EAP entering state GET_METHOD
+CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=21
+EAP: Status notification: accept proposed method (param=TTLS)
+EAP: Initialize selected EAP method: vendor 0 method 21 (TTLS)
+EAP-TTLS: Phase2 type: PAP
+TLS: using phase1 config options
+TLS: Trusted root certificate(s) loaded
+CTRL-EVENT-EAP-METHOD EAP vendor 0 method 21 (TTLS) selected
+EAP: EAP entering state METHOD
+SSL: Received packet(len=6) - Flags 0x20
+EAP-TTLS: Start (server ver=0, own ver=0)
+SSL: (where=0x10 ret=0x1)
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:before SSL initialization
+OpenSSL: TX ver=0x301 content_type=256 (TLS header info/)
+[sensitive line removed]
+OpenSSL: TX ver=0x303 content_type=22 (handshake/client hello)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client hello
+SSL: (where=0x1002 ret=0xffffffff)
+SSL: SSL_connect:error in SSLv3/TLS write client hello
+SSL: SSL_connect - want more data
+SSL: 199 bytes pending from ssl_out
+SSL: Using TLS version TLSv1.2
+SSL: 199 bytes left to be sent out (of total 199 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x6367e7769890
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=205)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=1 length=350
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=207
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 1086 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=1 length=1086
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=10
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=28 len=1020) from RADIUS server: EAP-Request-TTLS (21)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=28 method=21 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=1020) - Flags 0xc0
+SSL: TLS Message Length: 2093
+SSL: Need 1083 bytes more input data
+SSL: Building ACK (type=21 id=28 ver=0)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x6367e7751970
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=6)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=2 length=151
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=8
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 1086 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=2 length=1086
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=255
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=10
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=29 len=1020) from RADIUS server: EAP-Request-TTLS (21)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=29 method=21 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=1020) - Flags 0xc0
+SSL: TLS Message Length: 2093
+SSL: Need 73 bytes more input data
+SSL: Building ACK (type=21 id=29 ver=0)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x6367e7750720
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=6)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=3 length=151
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=8
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 141 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=3 length=141
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=85
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=30 len=83) from RADIUS server: EAP-Request-TTLS (21)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=30 method=21 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=83) - Flags 0x80
+SSL: TLS Message Length: 2093
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client hello
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server hello)
+[sensitive line removed]
+OpenSSL: Server selected cipher suite 0xc030
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server hello
+OpenSSL: RX ver=0x303 content_type=22 (handshake/certificate)
+[sensitive line removed]
+OpenSSL: Peer certificate - depth 1
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            02:e3:51:46:0c:69:16:78:20:21:80:97:54:aa:e4:3d:70:b6:fc:ed
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=TCC Isolated Lab CA
+        Validity
+            Not Before: Nov 19 18:47:20 2026 GMT
+            Not After : Dec 19 18:47:20 2026 GMT
+        Subject: CN=TCC Isolated Lab CA
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:c3:f7:a8:a5:bb:4f:59:d7:f2:90:6a:d5:70:ee:
+                    c1:7b:c1:6c:16:85:8f:ee:84:fa:8d:16:c6:15:4d:
+                    d5:e0:fa:7d:a6:c8:b3:d3:f7:74:50:d1:bd:8d:f0:
+                    b7:4e:12:14:bd:d8:54:cc:a6:ef:68:ee:07:b0:a6:
+                    3f:fc:57:3d:69:54:a0:99:ac:c1:68:0d:81:2e:bb:
+                    43:7f:25:08:56:75:78:6b:13:59:9e:ec:b6:5d:5f:
+                    ce:96:9a:24:b2:6e:77:fa:b1:80:f0:80:3c:54:b5:
+                    e2:f4:db:db:ec:1c:47:52:a9:06:f7:db:1a:b8:79:
+                    1c:90:43:d2:0f:47:53:65:59:27:39:74:35:76:c0:
+                    87:cb:31:16:3c:c5:3b:76:f9:2f:2d:30:1f:9f:e3:
+                    7d:a2:26:d8:57:9f:d8:3b:2b:4f:64:40:54:bc:9c:
+                    3d:b7:1f:1d:6c:f1:57:c0:22:8d:24:82:81:43:5c:
+                    41:57:97:df:7f:db:0f:27:07:ab:cd:f0:da:ed:32:
+                    fb:3c:13:e5:f1:f5:6a:28:36:40:53:5c:30:5f:7e:
+                    1c:39:ce:e9:d9:ea:03:dc:a5:fa:a0:d5:44:08:e4:
+                    5c:b9:2e:72:cf:66:3e:d7:ed:a2:de:7a:24:2e:25:
+                    22:20:9d:f9:b3:ea:93:40:20:92:a7:3a:c9:d0:b3:
+                    ea:65
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                13:F1:BB:AF:4C:3F:AE:C5:80:A4:19:AC:A5:7F:B9:29:D4:6B:4F:39
+            X509v3 Authority Key Identifier: 
+                13:F1:BB:AF:4C:3F:AE:C5:80:A4:19:AC:A5:7F:B9:29:D4:6B:4F:39
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        29:04:a4:1b:cb:c0:8c:78:fa:58:6d:fe:8e:93:49:1d:64:73:
+        22:b7:fb:f6:14:76:1c:2b:2b:a8:3c:9a:25:87:18:87:e8:98:
+        a7:0c:04:64:cb:da:ab:e7:8e:7f:4e:53:cb:3c:cf:fb:d6:a6:
+        25:33:93:6d:b7:14:94:79:cc:aa:df:a7:c9:12:5c:0a:c2:57:
+        b5:bc:29:40:0f:86:cc:9d:5d:93:64:63:8f:b0:18:7e:bd:62:
+        b6:82:44:c8:e5:45:01:1f:cb:60:bd:78:59:e8:44:1c:c2:3b:
+        98:b0:be:64:3a:e3:ba:2c:08:fc:40:e9:f9:5a:ea:7d:d6:ef:
+        26:c8:35:0f:24:87:81:0e:88:eb:e0:50:ba:bc:31:91:d1:53:
+        ed:bd:78:f7:fc:47:db:24:de:77:ee:e0:d7:0c:4c:bf:74:b6:
+        f7:57:cd:83:c7:ce:94:65:d1:b7:2c:f0:d6:36:48:4b:ad:e9:
+        bb:4b:a1:ad:8b:8f:f0:99:0d:b4:92:5f:ae:b0:c2:8c:61:ea:
+        ee:ed:31:da:4a:26:e0:69:5e:29:ee:89:c7:af:bf:72:5f:20:
+        e9:f0:a8:ea:2b:6a:30:dd:f8:c5:66:dc:e5:0b:09:40:6d:f2:
+        ed:df:6e:03:a7:ec:5e:20:54:ea:7d:74:0d:44:bd:08:90:bf:
+        6a:ad:20:a5
+
+CTRL-EVENT-EAP-PEER-CERT depth=1 subject='/CN=TCC Isolated Lab CA' hash=[hex value masked]
+TLS: tls_verify_cb - preverify_ok=1 err=0 (ok) ca_cert_verify=1 depth=1 buf='/CN=TCC Isolated Lab CA'
+OpenSSL: Peer certificate - depth 0
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            23:bc:dd:bb:36:1b:20:ac:e7:cc:c3:d1:32:02:24:45:d7:7f:aa:6d
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=TCC Isolated Lab CA
+        Validity
+            Not Before: Nov 19 18:47:20 2026 GMT
+            Not After : Dec 19 18:47:20 2026 GMT
+        Subject: CN=radius.tcc.test
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:ac:77:78:1f:fb:94:b2:ff:7a:b4:1b:b2:c1:ed:
+                    86:15:53:8b:94:bb:14:c2:5c:98:4c:32:c6:b1:a5:
+                    9b:55:34:44:3b:f1:ab:77:dc:1e:1b:1d:7e:87:cd:
+                    89:fb:1d:53:bd:e4:35:4a:76:7b:be:05:17:fb:8e:
+                    b4:c3:91:62:77:45:8b:2e:1a:62:e3:4f:f6:43:47:
+                    c7:0e:f8:30:76:7d:38:d4:eb:c0:5b:59:bd:50:f7:
+                    fe:78:fd:f0:a1:39:cc:0e:c7:3b:62:b7:8c:b7:c8:
+                    79:3f:28:38:5c:81:fc:9f:62:24:bd:91:fd:f7:da:
+                    42:3d:16:80:2f:92:68:5c:08:50:83:e6:eb:3d:49:
+                    94:37:0d:c4:c3:56:bc:3d:92:3d:97:56:c2:a5:03:
+                    20:23:ca:24:42:e8:fd:d4:14:ad:a8:42:c2:a6:11:
+                    73:ed:0b:f6:92:9b:b4:06:83:39:9a:76:8d:51:26:
+                    2c:74:d0:d8:54:ba:ac:f0:ed:f8:47:0c:5c:ef:d7:
+                    74:fd:54:35:9c:21:e7:97:77:73:eb:0c:17:b0:59:
+                    59:af:e5:87:53:8f:38:d1:0d:27:9a:50:46:22:57:
+                    36:85:9f:4c:e7:b4:0c:5a:d0:d8:a1:9d:99:44:57:
+                    37:48:58:61:b2:09:d9:b6:25:e9:c8:5e:6f:e8:af:
+                    88:e9
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Alternative Name: 
+                DNS:radius.tcc.test
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Subject Key Identifier: 
+                CC:BC:97:46:28:0F:26:32:35:5C:70:F3:6A:4F:C9:09:E1:B7:54:D7
+            X509v3 Authority Key Identifier: 
+                13:F1:BB:AF:4C:3F:AE:C5:80:A4:19:AC:A5:7F:B9:29:D4:6B:4F:39
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        c2:fe:a4:1c:92:70:55:3b:80:7a:88:40:e7:9c:93:02:13:6d:
+        6f:d8:5b:d4:64:03:06:5c:6b:93:84:41:28:df:4b:6d:99:a3:
+        21:8a:56:2c:0b:ad:46:3f:23:e7:63:56:3b:77:7d:4b:a2:39:
+        9d:3b:7a:cc:2b:2d:6e:d8:97:bd:3d:43:39:59:02:12:68:cc:
+        ea:12:a5:d2:2d:2b:66:ad:a1:61:6d:a9:29:0c:6d:4c:6a:28:
+        fe:5a:71:c5:79:6a:7d:0b:93:99:8f:b1:a6:ae:89:fd:e7:50:
+        46:42:e7:68:45:62:ef:c7:ee:6c:ad:d7:e5:d3:4e:e4:1d:fe:
+        7c:22:6d:8b:fc:44:38:fa:26:1a:6d:4b:0a:2b:80:7f:46:d7:
+        46:ef:c9:80:92:12:41:ce:1e:d4:2c:32:f7:d7:f8:9e:46:90:
+        73:17:15:59:2c:46:a1:3b:b4:cf:18:08:6c:bd:50:f7:2c:07:
+        b0:3a:53:14:ce:23:69:d9:91:b4:8c:7b:16:cf:f7:59:07:a1:
+        d9:d5:d4:60:b5:c4:c6:06:12:a1:8e:01:1b:a2:2a:1f:d4:56:
+        f6:b8:57:ad:d8:5d:ec:e2:ee:1e:c2:a2:c2:39:8b:b1:80:af:
+        13:6a:60:db:83:39:58:74:47:f1:55:6f:12:cf:f2:5a:8e:74:
+        04:22:e4:c5
+
+CTRL-EVENT-EAP-PEER-CERT depth=0 subject='/CN=radius.tcc.test' hash=[hex value masked]
+CTRL-EVENT-EAP-PEER-ALT depth=0 DNS:radius.tcc.test
+TLS: tls_verify_cb - preverify_ok=1 err=0 (ok) ca_cert_verify=1 depth=0 buf='/CN=radius.tcc.test'
+TLS: Match domain against radius.tcc.test
+[sensitive line removed]
+[hex dump removed]
+TLS: Match in dNSName found
+EAP: Status notification: remote certificate verification (param=success)
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server certificate
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server key exchange)
+[sensitive line removed]
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server key exchange
+OpenSSL: RX ver=0x303 content_type=22 (handshake/server hello done)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read server done
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+OpenSSL: TX ver=0x303 content_type=22 (handshake/client key exchange)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write client key exchange
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+OpenSSL: TX ver=0x303 content_type=20 (change cipher spec/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write change cipher spec
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+OpenSSL: TX ver=0x303 content_type=22 (handshake/finished)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write finished
+SSL: (where=0x1002 ret=0xffffffff)
+SSL: SSL_connect:error in SSLv3/TLS write finished
+SSL: SSL_connect - want more data
+SSL: 126 bytes pending from ssl_out
+SSL: Using TLS version TLSv1.2
+SSL: 126 bytes left to be sent out (of total 126 bytes)
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=FAIL eapRespData=0x6367e779b550
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=132)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=4 length=277
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=134
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 119 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=11 (Access-Challenge) identifier=4 length=119
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=63
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.00 sec
+
+RADIUS packet matching with station
+decapsulated EAP packet (code=1 id=31 len=61) from RADIUS server: EAP-Request-TTLS (21)
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Request id=31 method=21 vendor=0 vendorMethod=0
+EAP: EAP entering state METHOD
+SSL: Received packet(len=61) - Flags 0x80
+SSL: TLS Message Length: 51
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS write finished
+OpenSSL: RX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read change cipher spec
+OpenSSL: RX ver=0x303 content_type=22 (handshake/finished)
+[sensitive line removed]
+SSL: (where=0x1001 ret=0x1)
+SSL: SSL_connect:SSLv3/TLS read finished
+SSL: (where=0x20 ret=0x1)
+SSL: (where=0x1002 ret=0x1)
+SSL: 0 bytes pending from ssl_out
+OpenSSL: Handshake finished - resumed=0
+SSL: No Application Data included
+SSL: Using TLS version TLSv1.2
+SSL: No data to be sent out
+EAP-TTLS: TLS done, proceed to Phase 2
+[sensitive line removed]
+[sensitive line removed]
+[sensitive line removed]
+EAP-TTLS: received 0 bytes encrypted data for Phase 2
+EAP-TTLS: empty data in beginning of Phase 2 - use fake EAP-Request Identity
+EAP-TTLS: Phase 2 PAP Request
+[sensitive line removed]
+OpenSSL: TX ver=0x303 content_type=256 (TLS header info/)
+[sensitive line removed]
+SSL: 121 bytes left to be sent out (of total 121 bytes)
+EAP-TTLS: Authentication completed successfully
+EAP: method process -> ignore=FALSE methodState=MAY_CONT decision=COND_SUCC eapRespData=0x6367e779b550
+[sensitive line removed]
+EAP: EAP entering state SEND_RESPONSE
+EAP: EAP entering state IDLE
+EAPOL: SUPP_BE entering state RESPONSE
+EAPOL: txSuppRsp
+WPA: eapol_test_eapol_send(type=0 len=127)
+[sensitive line removed]
+Encapsulating EAP message into a RADIUS packet
+  Copied RADIUS State Attribute
+Sending RADIUS message to authentication server
+RADIUS message: code=1 (Access-Request) identifier=5 length=272
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+   Attribute 4 (NAS-IP-Address) length=6
+[attribute value removed]
+   Attribute 31 (Calling-Station-Id) length=19
+[attribute value removed]
+   Attribute 12 (Framed-MTU) length=6
+[attribute value removed]
+   Attribute 61 (NAS-Port-Type) length=6
+[attribute value removed]
+   Attribute 6 (Service-Type) length=6
+[attribute value removed]
+   Attribute 77 (Connect-Info) length=24
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=129
+[attribute value removed]
+   Attribute 24 (State) length=18
+[attribute value removed]
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+Next RADIUS client retransmit in 3 seconds
+EAPOL: SUPP_BE entering state RECEIVE
+Received 194 bytes from RADIUS server
+Received RADIUS message
+RADIUS message: code=2 (Access-Accept) identifier=5 length=194
+   Attribute 80 (Message-Authenticator) length=18
+[attribute value removed]
+   Attribute 18 (Reply-Message) length=14
+[attribute value removed]
+   Attribute 26 (Vendor-Specific) length=58
+[attribute value removed]
+   Attribute 26 (Vendor-Specific) length=58
+[attribute value removed]
+   Attribute 79 (EAP-Message) length=6
+[attribute value removed]
+   Attribute 1 (User-Name) length=20
+[attribute value removed]
+STA 02:00:00:00:00:01: Received RADIUS packet matched with a pending request, round trip time 0.09 sec
+
+RADIUS packet matching with station
+[sensitive line removed]
+[sensitive line removed]
+decapsulated EAP packet (code=3 id=31 len=4) from RADIUS server: EAP Success
+EAPOL: Received EAP-Packet frame
+EAPOL: SUPP_BE entering state REQUEST
+EAPOL: getSuppRsp
+EAP: EAP entering state RECEIVED
+EAP: Received EAP-Success
+EAP: Status notification: completion (param=success)
+EAP: EAP entering state SUCCESS
+CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+EAPOL: IEEE 802.1X for plaintext connection; no EAPOL-Key frames required
+WPA: EAPOL processing complete
+Cancelling authentication timeout
+State: DISCONNECTED -> COMPLETED
+EAPOL: SUPP_PAE entering state AUTHENTICATED
+EAPOL: SUPP_BE entering state RECEIVE
+EAPOL: SUPP_BE entering state SUCCESS
+EAPOL: SUPP_BE entering state IDLE
+eapol_sm_cb: result=1
+EAPOL: Successfully fetched key (len=32)
+[sensitive line removed]
+No EAP-Key-Name received from server
+WPA: Clear old PMK and PTK
+EAP: deinitialize previously used EAP method (21, TTLS) at EAP deinit
+ENGINE: engine deinit
+MPPE keys OK: 1  mismatch: 0
+SUCCESS

@@ -1,0 +1,22 @@
+﻿A operação foi concluída com êxito.
+ExitCode=0
+
+Carregador de Inicialização do Windows
+--------------------------------------
+identificador           {current}
+device                  partition=C:
+path                    \WINDOWS\system32\winload.efi
+description             Windows 11
+locale                  pt-BR
+inherit                 {bootloadersettings}
+recoverysequence        {7581676a-577d-11f1-b394-e1bfa3155425}
+displaymessageoverride  Recovery
+recoveryenabled         Yes
+isolatedcontext         Yes
+allowedinmemorysettings 0x15000075
+osdevice                partition=C:
+systemroot              \WINDOWS
+resumeobject            {7581676d-577d-11f1-b394-e1bfa3155425}
+nx                      OptIn
+bootmenupolicy          Standard
+hypervisorlaunchtype    Auto

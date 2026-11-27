@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.ufjf.wifitoken.testlab">
+  <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
+  <application android:label="TCC: inspeção temporária" android:allowBackup="false" />
+  <instrumentation android:name="lab.StorageProbe" android:targetPackage="br.ufjf.wifitoken" android:label="Leitura do armazenamento do cadastro fictício" />
+</manifest>

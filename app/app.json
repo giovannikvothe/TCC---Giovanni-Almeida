@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Wi-Fi Token Generator",
+    "slug": "wifi-token-generator",
+    "version": "1.0.2",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "android": {
+      "package": "br.ufjf.wifitoken",
+      "versionCode": 3
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

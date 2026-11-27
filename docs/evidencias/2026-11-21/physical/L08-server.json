@@ -1,0 +1,14 @@
+{
+  "collected_utc": "2026-11-21T20:21:16.184450+00:00",
+  "access_requests": 6,
+  "access_accepts": 1,
+  "access_rejects": 0,
+  "token_consumption": [
+    {
+      "matricula": "999000001",
+      "used_at": "2026-11-21 17:20:24",
+      "expires_at": "2026-11-21 17:30:30"
+    }
+  ],
+  "scope": "first physical Wi-Fi connection; reconnect and negative certificate tests not yet verified"
+}

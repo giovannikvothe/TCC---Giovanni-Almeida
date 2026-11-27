@@ -1,0 +1,24 @@
+{
+  "revision_date": "2026-11-06",
+  "experiment_date": "2026-11-03",
+  "figures": 7,
+  "figure_bytes_match_author_originals": true,
+  "source_review_copy_equal": true,
+  "structural_checks": "PASS in source and docs/tcc; 36 citations, 0 unresolved; 6 chapters",
+  "pdf_compiled": false,
+  "missing_template_files": [
+    "monografia.cls",
+    "hifenizacao.tex",
+    "pretexto.tex"
+  ],
+  "figure_sha256": {
+    "figuras/rede-2026-11-03/fig01-ambiente.png": "b753f199aa8301de7c118e1db8d6c7123b7f37ee24ef7e64e0f02c99f503a3b7",
+    "figuras/rede-2026-11-03/fig02-primeiro-uso-replay.png": "723f83899106ab76c39ecda4cc269ea958be1e8c87f0500c2e145042f0c73bd5",
+    "figuras/rede-2026-11-03/fig03-concorrencia.png": "cc28a99c75252677bae7597dd555c901160699f0aaeb45d0a9a68f7ea2c42442",
+    "figuras/rede-2026-11-03/fig04-falhas-banco.png": "d23d71b60d49c1f62c6e96b2d968a972dd6d07044d050333ee48046a8044f646",
+    "figuras/rede-2026-11-03/fig05-ttls-reconexao.png": "631a8b822bd8807b33e12747e9d240279a2eee8f97f00e96c8b3a636210aa95b",
+    "figuras/rede-2026-11-03/fig06-certificados.png": "a8d0c6171f769ebb37f0002cf2f051f27ecdfa1f869ab8d8c9ba8b40c523a41e",
+    "figuras/rede-2026-11-03/fig07-resumo.png": "7b371588670800821193197efaf84549f8cbfe665f72df66d2617d97cd18bc4c"
+  },
+  "text_sha256": "2b0300e8c936545042a498711ee29dd8f836e0a2c377f5af316c5743c9bb663d"
+}

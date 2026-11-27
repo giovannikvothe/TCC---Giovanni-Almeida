@@ -1,0 +1,12 @@
+﻿Rodadas do roteiro de integracao (scripts/network_lab/run.py) executadas em 27/11/2026, em loopback.
+Arquivos sanitizados: tokens substituidos por <token>; linhas User-Password e de segredo removidas.
+
+Rodada (UTC)        Resultado   Observacao
+2026-11-27 12:04    14/15       L07-database-down reprovado: "No reply from server" em vez de Access-Reject
+2026-11-27 12:06    15/15
+2026-11-27 12:07    15/15
+2026-11-27 12:20    16/16       inclui a etapa cleanup-execution-users
+2026-11-27 12:36    16/16       inclui a etapa cleanup-execution-users
+
+Na rodada de 12:04, nenhuma aceitacao ocorreu com o banco parado; o roteiro foi interrompido nesse cenario.
+A causa (tempos de espera do validador e do cliente RADIUS) e inferida, nao medida.

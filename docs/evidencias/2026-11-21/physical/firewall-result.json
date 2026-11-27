@@ -1,0 +1,8 @@
+{
+    "rule":  "TCC-RADIUS-AP-20261121",
+    "remote":  "192.168.0.1",
+    "localPort":  1812,
+    "success":  true,
+    "utc":  "2026-11-21T19:32:06.7342855Z",
+    "protocol":  "UDP"
+}

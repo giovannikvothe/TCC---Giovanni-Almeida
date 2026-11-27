@@ -1,0 +1,62 @@
+NAO EXCLUIR — pastas de docs/ das quais o texto do TCC ou o codigo dependem
+Levantado em 27/11/2026. Conferir antes de qualquer limpeza com:
+
+    python scripts/check_thesis.py docs/TCC___UFJF___Giovanni_Almeida___202465035C/modelo.tex
+
+O comando falha se algum caminho citado no texto deixar de existir.
+
+
+1. MANTER (core)
+
+docs/TCC___UFJF___Giovanni_Almeida___202465035C/
+    Fonte oficial do texto (modelo.tex, pretexto.tex, referencias.bib, classe
+    UFJF e figuras/). E a pasta enviada ao Overleaf.
+
+docs/evidencias/
+    Registros dos ensaios. O texto cita estes caminhos literalmente:
+
+    Caminho citado                          Onde no texto (cap. 5)
+    --------------------------------------  ------------------------------------------
+    docs/evidencias/2026-10-25              Evidencias obtidas: testes, APK 1.0.1,
+                                            ensaios nativos L11 a L14
+    docs/evidencias/2026-11-27/android/     Evidencias obtidas: verificacao do APK 1.0.2
+    docs/evidencias/2026-11-03/network-lab/ Integracao em laboratorio: 15 cenarios e
+                                            origem das sete figuras
+    docs/evidencias/2026-11-19/network-lab/ Integracao em laboratorio: repeticao dos
+                                            15 cenarios
+    docs/evidencias/2026-11-19/realtime/    Integracao em laboratorio: 8 casos de
+                                            virada real de janela
+    docs/evidencias/2026-11-21/physical/    Primeiro acesso Wi-Fi fisico (arquivos L08)
+    docs/evidencias/2026-11-27/network-lab/ Limitacoes: cinco repeticoes do roteiro, uma
+                                            com o cenario de banco parado reprovado
+    docs/evidencias/2026-11-27/physical/    Acesso fisico com o APK 1.0.2 e reconexao
+                                            rejeitada (arquivos E2E)
+
+    Sustentam afirmacoes do texto, embora o caminho nao seja citado:
+
+    docs/evidencias/2026-11-14/             Retorno apos 610,157 s em segundo plano e
+                                            copia (ensaio de 14/11)
+    docs/evidencias/2026-11-03/*.txt        Repeticao dos 27 testes Python e 20 JavaScript
+    docs/evidencias/2026-11-19/ (raiz)      Estado do ambiente apos a reinstalacao
+    docs/evidencias/2026-11-20/             Preparacao da configuracao fisica
+    docs/evidencias/2026-11-06/             Registro da inclusao das figuras no texto
+
+    Recomendacao: manter docs/evidencias/ inteira. Os manifestos SHA-256 de cada
+    pasta deixam de conferir se arquivos forem removidos ou renomeados.
+
+docs/fixtures/
+    Cadastros ficticios de 2050. Usados por scripts/network_lab/seed_users.py e
+    pelo cadastro do app no ensaio de 27/11.
+
+
+2. MATERIAL DE APOIO (fora do Git)
+
+Os arquivos de status, roteiros, guias de instalacao, a copia antiga do texto (docs/tcc) e os originais
+das figuras (docs/prints-relatorio) foram movidos em 27/11/2026 para a pasta _apoio/, na raiz do projeto.
+Ela e ignorada pelo Git: fica so neste computador. O texto e o codigo nao dependem dela.
+
+
+3. Scripts que gravam ou leem em docs/evidencias
+
+scripts/network_lab/prints.py, scripts/network_lab/enable_physical_firewall.ps1
+e scripts/prepare_wsl.ps1.

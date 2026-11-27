@@ -1,0 +1,46 @@
+{
+  "description": "Dados ficticios. Contrato compartilhado entre JavaScript e Python.",
+  "valid": [
+    {
+      "name": "ascii",
+      "fullName": "Maria Silva Santos",
+      "birthDate": "15/05/1995",
+      "cpf": "12345678901",
+      "time": "2026-07-26T16:34:45.123Z",
+      "token": "8fbc1447e763070a82709a491e88be7137b954a00fa4c0c40a2e97daed7bd551"
+    },
+    {
+      "name": "iso-date-and-formatted-cpf",
+      "fullName": "Maria Silva Santos",
+      "birthDate": "1995-05-15",
+      "cpf": "123.456.789-01",
+      "time": "2026-07-26T16:34:45.123Z",
+      "token": "8fbc1447e763070a82709a491e88be7137b954a00fa4c0c40a2e97daed7bd551"
+    },
+    {
+      "name": "accents-and-spaces",
+      "fullName": "  M\u00e1ria   S\u00edlva Santos  ",
+      "birthDate": "15/05/1995",
+      "cpf": "12345678901",
+      "time": "2026-07-26T13:34:45.123-03:00",
+      "token": "8fbc1447e763070a82709a491e88be7137b954a00fa4c0c40a2e97daed7bd551"
+    },
+    {
+      "name": "decomposed-accents",
+      "fullName": "Ma\u0301ria Si\u0301lva Santos",
+      "birthDate": "1995",
+      "cpf": "12345678901",
+      "time": "2026-07-26T16:39:59.999Z",
+      "token": "8fbc1447e763070a82709a491e88be7137b954a00fa4c0c40a2e97daed7bd551"
+    }
+  ],
+  "invalid": [
+    { "fullName": "Maria", "birthDate": "15/05/1995", "cpf": "12345678901" },
+    { "fullName": "Maria Silva", "birthDate": "31/02/1995", "cpf": "12345678901" },
+    { "fullName": "Maria Silva", "birthDate": "2023-02-29", "cpf": "12345678901" },
+    { "fullName": "Maria Silva", "birthDate": "1995-99-99", "cpf": "12345678901" },
+    { "fullName": "Maria Silva", "birthDate": "15/05/1995", "cpf": "1234567890" },
+    { "fullName": "Maria Silva", "birthDate": "15/05/1995", "cpf": null },
+    { "fullName": "123 Silva", "birthDate": "15/05/1995", "cpf": "12345678901" }
+  ]
+}

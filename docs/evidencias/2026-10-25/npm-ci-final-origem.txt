@@ -1,0 +1,12 @@
+
+added 500 packages, and audited 501 packages in 40s
+
+5 high severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.

@@ -1,0 +1,8 @@
+Sent Access-Request Id 62 from 0.0.0.0:53472 to 127.0.0.1:18130 length 118
+[sensitive line removed]
+	Message-Authenticator = 0x00
+	User-Name = "831826133178"
+[sensitive line removed]
+Received Access-Accept Id 62 from 127.0.0.1:18130 to 127.0.0.1:53472 length 52
+	Message-Authenticator = [hex value masked]
+	Reply-Message = "Token valido"

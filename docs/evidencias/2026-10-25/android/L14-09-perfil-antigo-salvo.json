@@ -1,0 +1,10 @@
+{
+  "uiDumpValid": false,
+  "invalidReason": "uiautomator dump nao atingiu ociosidade; o capturador inicial leu XML anterior. Comparacao abaixo invalida, nao representa falha do app. PNG independente mostra a tela real. Substituido pelo ensaio L14-11 com captura fresca e validada.",
+  "startedUtc": "2026-10-25T19:58:45.342251+00:00",
+  "endedUtc": "2026-10-25T19:58:57.400995+00:00",
+  "tokenFingerprints": [],
+  "crossedWindowDuringCapture": false,
+  "matchesPython": false,
+  "windowStartUtc": "2026-10-25T19:50:00+00:00"
+}

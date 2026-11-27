@@ -1,0 +1,261 @@
+{
+  "startedUtc": "2026-10-25T20:10:16.716504+00:00",
+  "requestedSeconds": 610,
+  "pidBefore": "4737",
+  "autoTimeBefore": "1",
+  "samples": [
+    {
+      "elapsedSeconds": 0.0,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 10.078,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 20.14,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 30.25,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 40.312,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 50.375,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 60.453,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 70.515,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 80.578,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 90.64,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 100.719,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 110.781,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 120.859,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 130.937,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 141.031,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 151.109,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 161.172,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 171.234,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 181.297,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 191.359,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 201.422,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 211.484,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 221.547,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 231.625,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 241.703,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 251.765,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 261.844,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 271.953,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 282.047,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 292.094,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 302.187,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 312.25,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 322.328,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 332.39,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 342.469,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 352.547,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 362.625,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 372.719,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 382.797,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 392.859,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 402.937,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 413.015,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 423.094,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 433.187,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 443.297,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 453.375,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 463.453,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 473.515,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 483.594,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 493.672,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 503.734,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 513.797,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 523.875,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 533.953,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 544.047,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 554.125,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 564.219,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 574.297,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 584.375,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 594.469,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 604.562,
+      "targetForeground": false
+    },
+    {
+      "elapsedSeconds": 610.062,
+      "targetForeground": false
+    }
+  ],
+  "elapsedSeconds": 610.125,
+  "completedUtc": "2026-10-25T20:20:27.041157+00:00",
+  "pidAfter": "4737",
+  "autoTimeAfter": "1",
+  "completed": true
+}

@@ -1,0 +1,25 @@
+ .gitignore                                         |   5 +-
+ GUIA_VM_DEBIAN_WINDOWS.md                          |   2 +
+ PROXIMOS_PASSOS.md                                 | 243 +----------
+ SETUP_RAPIDO_VM.md                                 |   2 +
+ app/.gitignore                                     |   1 +
+ app/App.js                                         |  13 +-
+ app/README.md                                      |  70 +---
+ app/src/components/TokenDisplay.js                 |  77 +++-
+ app/src/components/UserForm.js                     |  77 +---
+ app/src/screens/HomeScreen.js                      | 438 +++++++-------------
+ app/src/utils/storage.js                           |  66 +--
+ app/src/utils/tokenGenerator.js                    | 206 +---------
+ server/INSTALACAO.md                               | 114 +-----
+ server/INSTALAR_MYSQL_KALI.md                      |   2 +
+ server/README.md                                   | 187 ++-------
+ server/SETUP_RAPIDO.md                             | 152 +------
+ server/TROUBLESHOOTING_MYSQL.md                    |   2 +
+ .../freeradius_config/exec_token_validation.conf   |  18 +-
+ .../freeradius_config/sites-available/token-auth   |  66 +--
+ server/hostapd_config/hostapd.conf.example         |  18 +-
+ server/requirements.txt                            |   1 +
+ server/schema.sql                                  |  21 +-
+ server/token_validator.py                          | 452 +++++++++++----------
+ testeTokenGen.js                                   | 189 +--------
+ 24 files changed, 633 insertions(+), 1789 deletions(-)

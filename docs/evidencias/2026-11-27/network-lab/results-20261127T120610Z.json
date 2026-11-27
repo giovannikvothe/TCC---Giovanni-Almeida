@@ -1,0 +1,207 @@
+{
+  "started_utc": "2026-11-27T12:06:10.648393+00:00",
+  "finished_utc": "2026-11-27T12:06:41.675272+00:00",
+  "passed": 15,
+  "total": 15,
+  "cases": [
+    {
+      "case": "L01-configuration",
+      "passed": true,
+      "details": null,
+      "seconds": 0.0
+    },
+    {
+      "case": "L02-L03-first-use-replay-storage",
+      "passed": true,
+      "details": {
+        "first": "Access-Accept",
+        "replay": "Access-Reject",
+        "rows": 1,
+        "stored_sha256": true
+      },
+      "seconds": 1.252
+    },
+    {
+      "case": "L04-concurrent-radius",
+      "passed": true,
+      "details": {
+        "independent_requests": 40,
+        "groups": [
+          {
+            "accept": 1,
+            "reject": 7,
+            "rows": 1
+          },
+          {
+            "accept": 1,
+            "reject": 7,
+            "rows": 1
+          },
+          {
+            "accept": 1,
+            "reject": 7,
+            "rows": 1
+          },
+          {
+            "accept": 1,
+            "reject": 7,
+            "rows": 1
+          },
+          {
+            "accept": 1,
+            "reject": 7,
+            "rows": 1
+          }
+        ]
+      },
+      "seconds": 8.624
+    },
+    {
+      "case": "L05-invalid-inputs",
+      "passed": true,
+      "details": {
+        "wrong": "Access-Reject",
+        "unknown": "Access-Reject",
+        "missing": "Access-Reject",
+        "malformed": "Access-Reject"
+      },
+      "seconds": 4.232
+    },
+    {
+      "case": "L06-real-db-boundaries",
+      "passed": true,
+      "details": {
+        "mode": "real MariaDB; explicit validator current_time; no RADIUS clock injection",
+        "boundaries": [
+          {
+            "name": "previous_at_30s",
+            "accepted": true,
+            "clock": "2026-11-25T12:00:30+00:00"
+          },
+          {
+            "name": "previous_after_30s",
+            "accepted": false,
+            "clock": "2026-11-25T12:00:30.000001+00:00"
+          },
+          {
+            "name": "future_at_30s",
+            "accepted": true,
+            "clock": "2026-11-25T12:09:30+00:00"
+          },
+          {
+            "name": "future_before_30s",
+            "accepted": false,
+            "clock": "2026-11-25T12:09:29.999999+00:00"
+          }
+        ]
+      },
+      "seconds": 0.068
+    },
+    {
+      "case": "L07-denied-insert",
+      "passed": true,
+      "details": {
+        "denied": "Access-Reject",
+        "after_restoring_privilege": "Access-Accept"
+      },
+      "seconds": 1.215
+    },
+    {
+      "case": "L07-database-down",
+      "passed": true,
+      "details": {
+        "unavailable": "Access-Reject",
+        "restored": "Access-Accept",
+        "response_timeout_seconds": 15
+      },
+      "seconds": 7.687
+    },
+    {
+      "case": "L07-wrong-db-password",
+      "passed": true,
+      "details": {
+        "wrong_password": "Access-Reject",
+        "restored": "Access-Accept"
+      },
+      "seconds": 1.22
+    },
+    {
+      "case": "L07-disconnect-before-commit",
+      "passed": true,
+      "details": {
+        "accepted_on_disconnect": false,
+        "rows_after_disconnect": 0,
+        "retry": "Access-Accept",
+        "mode": "real connection killed with commit hook",
+        "commit_already_persisted": false
+      },
+      "seconds": 0.13
+    },
+    {
+      "case": "L07-disconnect-after-commit",
+      "passed": true,
+      "details": {
+        "accepted_on_disconnect": false,
+        "rows_after_disconnect": 1,
+        "retry": "Access-Reject",
+        "mode": "real connection killed with commit hook",
+        "commit_already_persisted": true
+      },
+      "seconds": 1.132
+    },
+    {
+      "case": "expired-row-cleanup",
+      "passed": true,
+      "details": {
+        "expired_rows": 0,
+        "active_rows": 1,
+        "active_replay": "Access-Reject"
+      },
+      "seconds": 1.35
+    },
+    {
+      "case": "L08-L10-ttls-reconnect",
+      "passed": true,
+      "details": {
+        "ttls_pap": "SUCCESS",
+        "immediate_reconnect": "FAILURE",
+        "rows": 1,
+        "physical_wifi": false
+      },
+      "seconds": 1.231
+    },
+    {
+      "case": "L09-wrong-ca",
+      "passed": true,
+      "details": {
+        "invalid_certificate": "FAILURE",
+        "inner_password_sent": false,
+        "same_credential_with_correct_config": "SUCCESS"
+      },
+      "seconds": 1.151
+    },
+    {
+      "case": "L09-wrong-domain",
+      "passed": true,
+      "details": {
+        "invalid_certificate": "FAILURE",
+        "inner_password_sent": false,
+        "same_credential_with_correct_config": "SUCCESS"
+      },
+      "seconds": 1.13
+    },
+    {
+      "case": "L10-next-window-real-db",
+      "passed": true,
+      "details": {
+        "first": true,
+        "same_window": false,
+        "next_window": true,
+        "mode": "real DB, controlled validator clock"
+      },
+      "seconds": 0.051
+    }
+  ],
+  "scope": "loopback RADIUS and TTLS; no AP, DHCP, radio, roaming or Android Wi-Fi",
+  "evidence_directory": "/opt/wifi-token/lab/run-20261127T120610Z"
+}

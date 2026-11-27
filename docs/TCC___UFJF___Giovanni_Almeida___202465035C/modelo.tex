@@ -1,0 +1,932 @@
+\documentclass[oneside,english,brazil]{abntbibufjf}
+% Definido antes do pacote float, que redefine \newfloat.
+% Quadros: conteudo textual, listados junto das figuras na lista de ilustracoes.
+\newfloat{quadro}{lof}{Quadro}
+\newlistentry{quadro}{lof}{0}
+\renewcommand{\cftquadroname}{Quadro\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill \textendash \hfill}
+\renewcommand{\cftquadroafterpnum}{\cftparfillskip}
+\setlength{\cftquadroindent}{\cftfigureindent}
+\setlength{\cftquadronumwidth}{\cftfigurenumwidth}
+% Secao terciaria (subsection) em negrito, para diferenciar do texto.
+\setsubsecheadstyle{\normalsize\bfseries\flushleftright}
+\renewcommand{\cftsubsectionfont}{\bfseries}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit}
+\usepackage{float}
+\usepackage{booktabs,tabularx,adjustbox}
+\usepackage{xurl}
+\usepackage[alf,abnt-etal-cite=3,abnt-etal-list=0,abnt-emphasize=bf]{abntex2cite}
+\newlength{\bibhang}
+\let\abntrefinfoOriginal\abntrefinfo
+\renewcommand{\abntrefinfo}[3]{\abntrefinfoOriginal{#1}{#1}{#3}}
+\setlength{\emergencystretch}{6em}
+\hypersetup{hidelinks,pdftitle={Separação de credenciais institucionais e de acesso Wi-Fi},pdfauthor={Giovanni Almeida Dutra}}
+\captionnamefont{\small}
+\captiontitlefont{\small}
+\makeoddhead{abntufjfchapfirst}{}{}{\small\thepage}
+\makeoddhead{simple}{}{}{\small\thepage}
+\makeevenhead{simple}{}{}{\small\thepage}
+\makeoddfoot{simple}{}{}{}
+\makeevenfoot{simple}{}{}{}
+\input{pretexto}
+\input{hifenizacao}
+\begin{document}
+\inserecapa
+\setcounter{page}{1}
+\inserefolhaderosto{}
+\begin{resumo}
+O acesso à rede sem fio de universidades públicas brasileiras costuma empregar a mesma senha institucional que protege sistemas acadêmicos e administrativos. Essa prática amplia o impacto da captura de credenciais por pontos de acesso falsos e por \textit{phishing}, pois um segredo exposto no Wi-Fi dá acesso a outros serviços. Este trabalho investiga em que medida uma credencial temporária, distinta da senha institucional, permite separar a autenticação de rede dos demais serviços, e quais limitações permanecem para sua adoção. Para isso, foi desenvolvida uma prova de conceito composta por um aplicativo Android, que gera um token válido por dez minutos, e por um servidor de autenticação compatível com o padrão 802.1X, que valida esse token e impede sua reutilização. A avaliação combinou testes automatizados, ensaios em um aparelho real e experimentos de autenticação em laboratório e em uma rede sem fio física. Os resultados mostram que os componentes funcionam de forma integrada: o token gerado no aparelho foi aceito no primeiro acesso à rede, sem que a senha institucional participasse do processo, e uma tentativa de reutilização foi rejeitada. Além da implementação reprodutível, o trabalho contribui com a análise das limitações de segurança do protótipo e com a delimitação dos requisitos para sua evolução.
+
+\par\vspace{\baselineskip}\noindent \textbf{Palavras-chave:} seguran\c{c}a em redes sem fio; 802.1X; RADIUS; tokens tempor\'arios; prova de conceito; phishing.
+\end{resumo}
+\begin{resumo}[ABSTRACT]
+\begin{otherlanguage*}{english}
+Wireless network access in Brazilian public universities often relies on the same institutional password that protects academic and administrative systems. This practice increases the impact of credential theft through rogue access points and phishing, since a secret exposed on Wi-Fi grants access to other services. This work investigates to what extent a temporary credential, distinct from the institutional password, can separate network authentication from other services, and which limitations remain for its adoption. A proof of concept was developed, consisting of an Android application that generates a token valid for ten minutes and an authentication server compatible with the 802.1X standard that validates this token and prevents its reuse. The evaluation combined automated tests, trials on a real device, and authentication experiments in a laboratory and on a physical wireless network. The results show that the components work together: the token generated on the device was accepted on the first network access, without the institutional password taking part in the process, and a reuse attempt was rejected. Beyond the reproducible implementation, this work contributes an analysis of the prototype's security limitations and an account of the requirements for its evolution.
+
+\par\vspace{\baselineskip}\noindent \textbf{Keywords:} wireless network security; 802.1X; RADIUS; temporary tokens; proof of concept; phishing.
+\end{otherlanguage*}
+\end{resumo}
+\listoffigures*
+\cleardoublepage
+\begin{siglas}
+\item[AAA] Authentication, Authorization and Accounting
+\item[AES] Advanced Encryption Standard
+\item[ANPD] Autoridade Nacional de Proteção de Dados
+\item[AP] Access Point
+\item[API] Application Programming Interface
+\item[APK] Android Package Kit
+\item[ASCII] American Standard Code for Information Interchange
+\item[BYOD] Bring Your Own Device
+\item[CA] Certificate Authority
+\item[CAFe] Comunidade Acad\^emica Federada
+\item[CCMP] Counter Mode with Cipher Block Chaining Message Authentication Code Protocol
+\item[CPF] Cadastro de Pessoas F\'isicas
+\item[DHCP] Dynamic Host Configuration Protocol
+\item[DTLS] Datagram Transport Layer Security
+\item[EAP] Extensible Authentication Protocol
+\item[EAPOL] Extensible Authentication Protocol over LAN
+\item[HMAC] Hash-based Message Authentication Code
+\item[HTTP] Hypertext Transfer Protocol
+\item[ICMP] Internet Control Message Protocol
+\item[IEEE] Institute of Electrical and Electronics Engineers
+\item[IP] Internet Protocol
+\item[ISO] International Organization for Standardization
+\item[JSON] JavaScript Object Notation
+\item[LAN] Local Area Network
+\item[LGPD] Lei Geral de Prote\c{c}\~ao de Dados Pessoais
+\item[MSCHAPv2] Microsoft Challenge-Handshake Authentication Protocol v2
+\item[NFKD] Normalization Form Compatibility Decomposition
+\item[NIST] National Institute of Standards and Technology
+\item[OTP] One-Time Password
+\item[PAP] Password Authentication Protocol
+\item[PEAP] Protected Extensible Authentication Protocol
+\item[PoC] Proof of Concept
+\item[RADIUS] Remote Authentication Dial-In User Service
+\item[RFC] Request for Comments
+\item[SHA] Secure Hash Algorithm
+\item[SQL] Structured Query Language
+\item[TCP] Transmission Control Protocol
+\item[TLS] Transport Layer Security
+\item[TOTP] Time-based One-Time Password
+\item[TTLS] Tunneled Transport Layer Security
+\item[UDP] User Datagram Protocol
+\item[USB] Universal Serial Bus
+\item[UTC] Coordinated Universal Time
+\item[VLAN] Virtual Local Area Network
+\item[WLAN] Wireless Local Area Network
+\item[WPA2] Wi-Fi Protected Access 2
+\item[WSL] Windows Subsystem for Linux
+\end{siglas}
+\tableofcontents*
+\cleardoublepage
+\textual
+\chapter{INTRODUÇÃO}
+Este capítulo delimita o problema de pesquisa, apresenta a motivação e os objetivos e descreve a organização do trabalho.
+
+
+\section{DESCRIÇÃO DO PROBLEMA}
+No ecossistema das universidades p\'ublicas brasileiras, a rede sem fio deixou de ser um servi\c{c}o complementar e passou a compor infraestrutura cr\'itica para ensino, pesquisa, extens\~ao e gest\~ao administrativa. Em um mesmo dom\'inio institucional, convivem laborat\'orios, bibliotecas, \'areas de conviv\^encia, setores administrativos e ambientes de alta mobilidade, com uso intenso de dispositivos pessoais (\textit{Bring Your Own Device} -- BYOD) por estudantes, docentes e t\'ecnicos. Esse cen\'ario amplia a complexidade de seguran\c{c}a e de opera\c{c}\~ao de acesso.
+
+No Brasil, o Censo da Educa\c{c}\~ao Superior 2024 registra 2.561 institui\c{c}\~oes de educa\c{c}\~ao superior, das quais 317 s\~ao p\'ublicas (122 federais, 139 estaduais e 56 municipais). Esses n\'umeros evidenciam a escala e a heterogeneidade desse ambiente, refor\c{c}ando a necessidade de pol\'iticas de conectividade e autentica\c{c}\~ao que sejam robustas e aplic\'aveis em diferentes realidades institucionais \cite{inep_censo_superior_2024}. Em paralelo, a integra\c{c}\~ao federada de identidades acad\^emicas e de \textit{roaming} sem fio, em iniciativas como a Comunidade Acad\^emica Federada (CAFe) e o eduroam, amplia a demanda por interoperabilidade com controles de seguran\c{c}a consistentes entre institui\c{c}\~oes \cite{rnp_servicos_2026,rfc7593_2015}.
+
+Nessas implanta\c{c}\~oes, \'e comum que a autentica\c{c}\~ao de rede utilize as mesmas credenciais dos demais sistemas institucionais. A documenta\c{c}\~ao do eduroam no Brasil registra que as credenciais normalmente s\~ao as mesmas dos sistemas internos de cada institui\c{c}\~ao \cite{rnp_eduroam_faq_2026}; na Universidade Federal de Juiz de Fora, por exemplo, a rede sem fio utiliza a mesma senha de acesso ao sistema acad\^emico \cite{ufjf_rede_sem_fio_2026}. Em escala internacional, \citeonline{hue_2021_wpa2_enterprise_config} observam que, na maioria dos casos, a autentica\c{c}\~ao da rede reutiliza a credencial dos demais servi\c{c}os da organiza\c{c}\~ao. \citeonline{decker_2017_device_credentials} apontam essa coincid\^encia como a principal origem do risco de roubo de identidade no eduroam. Embora pr\'atico no curto prazo, esse modelo concentra risco: uma credencial comprometida no contexto de Wi-Fi pode impactar outros sistemas acad\^emicos e administrativos. A consequ\^encia \'e um efeito cascata que pode ultrapassar o escopo da conectividade e atingir servi\c{c}os sens\'iveis da institui\c{c}\~ao.
+
+No acesso sem fio corporativo, o padr\~ao IEEE 802.1X define um modelo de controle baseado em autenticador, cliente e servidor de autentica\c{c}\~ao \cite{ieee_8021x_2020}. O uso de 802.1X com o protocolo \textit{Remote Authentication Dial-In User Service} (RADIUS) \'e consolidado, mas a seguran\c{c}a efetiva depende de escolhas de implementa\c{c}\~ao, especialmente em rela\c{c}\~ao ao tipo de credencial adotado e \`a valida\c{c}\~ao do servidor no cliente \cite{rfc2865_2000,rfc3748_2004}. Em ataques de ponto de acesso malicioso (\textit{evil twin}) e em fluxos de \textit{phishing}, usu\'arios podem ser induzidos a expor segredos de alto valor quando a arquitetura reutiliza credenciais entre servi\c{c}os e o cliente n\~ao verifica o servidor \cite{nist_800_153_2012,bartoli_2018_evil_twin,brenza_2015_eduroam_identity_theft,hue_2021_wpa2_enterprise_config,palama_2023_wifi_enterprise_attacks}.
+
+Diante desse contexto, a questão de pesquisa é: em que medida uma prova de conceito baseada em credenciais temporárias permite separar a senha institucional do fluxo de autenticação de rede, e quais limitações funcionais e de segurança permanecem para sua integração ao Wi-Fi universitário?
+
+\section{JUSTIFICATIVA}
+A justificativa deste trabalho é técnica e institucional. Do ponto de vista técnico, separar a credencial de rede da senha institucional pode limitar o alcance de um comprometimento: quando os segredos são independentes, uma credencial capturada no acesso sem fio não dá acesso aos demais sistemas acadêmicos e administrativos. Essa separação é uma decisão de arquitetura, e a prova de conceito investiga como realizá-la sobre a infraestrutura 802.1X já adotada pelas instituições.
+
+No contexto de universidades públicas brasileiras, a separação também tem valor de governança. A administração pública trata grande volume de dados pessoais e deve adotar medidas técnicas e administrativas de proteção, conforme os princípios da Lei Geral de Proteção de Dados Pessoais (LGPD) \cite{brasil_lgpd_2018}, além de manter capacidade de resposta a incidentes de segurança, reforçada por norma específica da Autoridade Nacional de Proteção de Dados (ANPD) \cite{anpd_regulamento_incidente_2024}. Reduzir a exposição da senha institucional em fluxos de autenticação converge com essas exigências. O benefício se estende a ambientes federados, como os conectados à CAFe e ao eduroam, nos quais a mobilidade entre campi e instituições amplia o alcance de uma credencial comprometida \cite{rnp_servicos_2026,rfc7593_2015}.
+
+Em termos acadêmicos, o projeto relaciona redes, autenticação e engenharia de software por meio de componentes executáveis e de uma avaliação que explicita o alcance das evidências. O protótipo é experimental: os requisitos para uma adoção operacional, como a emissão e a revogação de credenciais por dispositivo, são discutidos nos Capítulos 4 e 5.
+
+\section{OBJETIVOS}
+O objetivo geral \'e implementar e avaliar, em n\'ivel de prova de conceito (\textit{Proof of Concept} -- PoC), componentes de uma arquitetura de acesso Wi-Fi que separe a credencial de rede da senha institucional, identificando as condi\c{c}\~oes necess\'arias para sua integra\c{c}\~ao e suas limita\c{c}\~oes de seguran\c{c}a.
+
+Para alcan\c{c}\'a-lo, foram definidos os seguintes objetivos espec\'ificos:
+
+\begin{itemize}
+\item Definir o fluxo de autentica\c{c}\~ao em que a senha institucional n\~ao seja usada diretamente como segredo de rede, substituindo-a por token tempor\'ario validado no plano RADIUS.
+\item Implementar servi\c{c}os de valida\c{c}\~ao de token Wi-Fi, incluindo consulta a dados de usu\'ario, toler\^ancia temporal e registro de uso para mitiga\c{c}\~ao de \textit{replay}.
+\item Integrar o validador ao FreeRADIUS e exercitar a autentica\c{c}\~ao em etapas distintas: PAP local, EAP-TTLS/PAP em laborat\'orio e acesso 802.1X em uma rede sem fio f\'isica.
+\item Implementar aplicativo cliente para cadastro local de dados, gera\c{c}\~ao de token, c\'opia para a \'area de transfer\^encia, contagem regressiva de validade e atualiza\c{c}\~ao autom\'atica da credencial tempor\'aria.
+\item Estabelecer crit\'erios qualitativos de valida\c{c}\~ao funcional, com foco em equival\^encia entre algoritmo cliente-servidor, autentica\c{c}\~ao correta, rejei\c{c}\~ao de tokens inv\'alidos e separa\c{c}\~ao entre credencial institucional e credencial Wi-Fi.
+\item Avaliar separadamente os componentes e sua integração por meio de critérios incrementais, com rastreabilidade entre procedimentos, evidências e conclusões.
+\item Discutir requisitos m\'inimos de governan\c{c}a e opera\c{c}\~ao para ado\c{c}\~ao progressiva da solu\c{c}\~ao em ambiente universit\'ario p\'ublico.
+\end{itemize}
+
+\section{ORGANIZAÇÃO DO TRABALHO}
+Este trabalho est\'a organizado da seguinte forma. O Cap\'itulo 1 apresenta o problema, a justificativa e os objetivos, com foco no cen\'ario de universidades p\'ublicas brasileiras e nos riscos associados ao reuso de credenciais institucionais no acesso sem fio.
+
+O Capítulo 2 apresenta os fundamentos teóricos: controle de acesso com IEEE 802.1X e WPA2-Enterprise, RADIUS, métodos EAP, funções de hash, senhas de uso único, ameaças de captura de credenciais e diretrizes de \textit{hardening}. O Capítulo 3 discute os estudos sobre captura de credenciais, as propostas de separação de credenciais e o contexto acadêmico brasileiro, com um quadro comparativo que situa este trabalho. O Capítulo 4 descreve o procedimento metodológico, a estratégia de avaliação por marcos, o modelo de ameaças e a implementação: arquitetura, algoritmo, validador, backend e aplicativo. O Capítulo 5 apresenta os resultados dos ensaios, a situação de cada marco, a interpretação de segurança, as limitações e a resposta à questão de pesquisa. Por fim, o Capítulo 6 traz as conclusões e os trabalhos futuros.
+
+\chapter{FUNDAMENTAÇÃO TEÓRICA}
+Este capítulo apresenta os fundamentos de controle de acesso, protocolos de autenticação, funções de hash e separação de credenciais que orientam a prova de conceito.
+
+
+\section{CONTROLE DE ACESSO EM REDES SEM FIO COM IEEE 802.1X}
+O IEEE 802.1X define controle de acesso baseado em porta para redes locais com fio e sem fio, estabelecendo os papéis de \textit{supplicant} (cliente), \textit{authenticator} (equipamento de acesso) e \textit{authentication server} (tipicamente RADIUS) \cite{ieee_8021x_2020}. Em redes locais sem fio (\textit{Wireless Local Area Network} -- WLAN) corporativas, o mecanismo é usado para autenticação antes da liberação de acesso pleno à rede. Enquanto a autenticação não é concluída, o autenticador encaminha apenas os quadros do próprio processo de autenticação; os demais dados do cliente só passam a trafegar depois que o servidor aceita a credencial.
+
+A Figura~\ref{fig:fluxo-8021x} resume os papéis e a sequência de mensagens. O cliente conversa com o ponto de acesso (\textit{Access Point} -- AP) por meio do \textit{Extensible Authentication Protocol} (EAP) transportado sobre a rede local (\textit{EAP over LAN} -- EAPOL). O ponto de acesso não decide a autenticação: ele repassa as mensagens EAP ao servidor dentro de pacotes RADIUS e aplica a decisão recebida.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Papéis e troca de mensagens na autenticação IEEE 802.1X com EAP e RADIUS.}
+\label{fig:fluxo-8021x}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  papel/.style={draw, rounded corners=2pt, minimum width=3.5cm, minimum height=1.1cm, align=center},
+  msg/.style={->, thick},
+  rot/.style={midway, above, font=\footnotesize}]
+\node[papel] (s) at (0,0) {Cliente\\(\textit{supplicant})};
+\node[papel] (a) at (5.6,0) {Ponto de acesso\\(\textit{authenticator})};
+\node[papel] (r) at (11.2,0) {Servidor RADIUS\\(\textit{authentication server})};
+\foreach \n in {s,a,r} \draw[dashed] (\n.south) -- ++(0,-7.3);
+\node[font=\footnotesize\itshape] at (2.8,-0.9) {EAP sobre EAPOL};
+\node[font=\footnotesize\itshape] at (8.4,-0.9) {EAP sobre RADIUS};
+\draw[msg] (5.6,-1.95) -- node[rot]{EAP-Request/Identity} (0,-1.95);
+\draw[msg] (0,-2.65) -- node[rot]{EAP-Response/Identity} (5.6,-2.65);
+\draw[msg] (5.6,-2.65) -- node[rot]{Access-Request} (11.2,-2.65);
+\draw[msg] (11.2,-3.4) -- node[rot]{Access-Challenge} (5.6,-3.4);
+\draw[msg] (5.6,-3.4) -- node[rot]{EAP-Request (método)} (0,-3.4);
+\draw[msg, <->] (0,-4.3) -- node[midway, above=1pt, fill=white, inner sep=1.5pt, font=\footnotesize]{Negociação do método EAP (por exemplo, túnel TLS e credencial)} (11.2,-4.3);
+\draw[msg] (11.2,-5.3) -- node[rot]{Access-Accept} (5.6,-5.3);
+\draw[msg] (5.6,-5.3) -- node[rot]{EAP-Success} (0,-5.3);
+\draw[msg, <->] (0,-6.2) -- node[rot]{Handshake de quatro mensagens} (5.6,-6.2);
+\draw[msg, <->] (0,-7.0) -- node[rot]{Tráfego de dados protegido} (5.6,-7.0);
+\end{tikzpicture}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), com base no padrão IEEE 802.1X e nas RFCs 3579 e 3580.}
+\end{figure}
+
+Esse modelo reduz a dependência de mecanismos baseados em portal web, deslocando a autenticação para uma camada padronizada e integrada à infraestrutura. Em ambientes com perfis de usuários diversos e dispositivos heterogêneos, como o universitário, isso oferece base mais consistente para aplicar políticas de acesso.
+
+\subsection{WPA2-Enterprise}
+Nas redes sem fio, o 802.1X é empregado no modo Enterprise do \textit{Wi-Fi Protected Access 2} (WPA2). No modo Personal, todos os usuários compartilham uma mesma chave previamente configurada. No modo Enterprise, cada usuário se autentica individualmente por um método EAP, e a decisão cabe ao servidor de autenticação \cite{nist_800_153_2012}.
+
+Depois de uma autenticação EAP bem-sucedida, cliente e ponto de acesso dispõem de material de chaves derivado dessa autenticação e executam um \textit{handshake} de quatro mensagens, que estabelece as chaves usadas para proteger os quadros do enlace \cite{rfc5247_2008,wpa_supplicant_documentacao}. No WPA2, essa proteção emprega o \textit{Counter Mode with Cipher Block Chaining Message Authentication Code Protocol} (CCMP), baseado no \textit{Advanced Encryption Standard} (AES). A proteção do enlace é, portanto, distinta da proteção da autenticação: a primeira ocorre entre cliente e ponto de acesso; a segunda, entre cliente e servidor.
+
+\section{ARQUITETURA AAA E PROTOCOLO RADIUS}
+A arquitetura AAA (\textit{Authentication, Authorization and Accounting}) organiza decisões de identidade, permissão e auditoria. O RADIUS é um protocolo amplamente adotado para transportar requisições e respostas de autenticação e contabilização entre autenticadores e servidor de autenticação \cite{rfc2865_2000,rfc2866_2000}. O equipamento de acesso atua como cliente RADIUS e compartilha com o servidor um segredo previamente configurado. Uma tentativa de acesso é enviada em um pacote \texttt{Access-Request}, ao qual o servidor responde com \texttt{Access-Accept}, \texttt{Access-Reject} ou \texttt{Access-Challenge}, este último quando a autenticação requer novas trocas. As informações trafegam como atributos, a exemplo de \texttt{User-Name} e \texttt{User-Password}.
+
+Para transportar EAP sobre RADIUS, extensões específicas foram padronizadas: as mensagens EAP são encapsuladas no atributo \texttt{EAP-Message}, e o atributo \texttt{Message-Authenticator} protege a integridade desses pacotes \cite{rfc3579_2003}. Há ainda diretrizes de uso do RADIUS em implantações 802.1X \cite{rfc3580_2003}.
+
+\subsection{PAP}
+No \textit{Password Authentication Protocol} (PAP), o cliente apresenta um identificador e uma senha, e o servidor compara a senha recebida com o valor esperado. No RADIUS, a senha trafega no atributo \texttt{User-Password}, ocultada por uma operação que combina o segredo compartilhado e um valor aleatório da requisição; os demais atributos do pacote não são cifrados \cite{rfc2865_2000}. Como o servidor recebe o valor apresentado pelo usuário, o PAP permite validá-lo por qualquer regra, inclusive por um programa externo. Em contrapartida, sua segurança depende do canal que o transporta, razão pela qual, em redes sem fio, é utilizado dentro de um túnel protegido.
+
+\subsection{Federação e roaming acadêmico}
+Em cenários de \textit{roaming} acadêmico, essa arquitetura funciona de forma federada entre diferentes domínios institucionais: a requisição de um visitante é encaminhada ao servidor de sua instituição de origem, o que exige encaminhamento seguro de autenticação e políticas coerentes de confiança \cite{rfc7593_2015,rnp_servicos_2026}.
+
+\section{MÉTODOS EAP}
+O EAP define uma estrutura para múltiplos métodos de autenticação, sem fixar o tipo de credencial \cite{rfc3748_2004}. Entre os métodos relevantes para redes corporativas, destacam-se o EAP-TLS, baseado em \textit{Transport Layer Security} (TLS), e abordagens tuneladas como o \textit{Protected EAP} (PEAP) e o \textit{Tunneled TLS} (TTLS). A escolha do método envolve um compromisso entre segurança, capacidade operacional e maturidade da infraestrutura. O ecossistema EAP também incorporou atualizações para TLS 1.3, relevantes para o planejamento de migração no médio prazo \cite{rfc9190_2022,rfc9427_2023}.
+
+\subsection{EAP-TLS}
+O EAP-TLS utiliza certificados no cliente e no servidor, oferecendo autenticação forte baseada em criptografia de chave pública \cite{rfc5216_2008}. Quando corretamente implantado, com validação de cadeia e de nomes esperados do servidor, o método elimina a senha digitável e fortalece a resistência a ataques de personificação.
+
+Apesar de sua robustez, a adoção de EAP-TLS demanda governança de certificados, processos de emissão e revogação e automação de provisionamento, com gestão adequada de chaves e material criptográfico \cite{rfc5247_2008}. Esses requisitos costumam ser pontos de atenção em instituições com equipes reduzidas e grande volume de usuários.
+
+\subsection{Métodos tunelados: PEAP e EAP-TTLS}
+Os métodos tunelados dividem a autenticação em duas fases. Na primeira, o servidor apresenta seu certificado e um túnel TLS é estabelecido entre cliente e servidor. Na segunda, a credencial do usuário é apresentada dentro desse túnel, por um método interno.
+
+O método interno determina o que o servidor recebe. No PEAP com \textit{Microsoft Challenge-Handshake Authentication Protocol} versão 2 (PEAP-MSCHAPv2), a fase interna utiliza desafio e resposta: o servidor não recebe a senha digitada, mas uma resposta calculada a partir dela, e precisa conhecer previamente a senha ou um derivado dela para conferi-la. No EAP-TTLS com PAP interno (EAP-TTLS/PAP), a senha é entregue ao servidor, protegida pelo túnel \cite{rfc5281_2008}. Essa diferença define que tipo de validação é possível: uma credencial calculada dinamicamente e conferida por regra própria requer um método que entregue ao servidor o valor apresentado, como o PAP interno. A configuração do \texttt{inner-tunnel} do FreeRADIUS reflete essa distinção ao tratar separadamente os dois casos \cite{freeradius_inner_tunnel}.
+
+Em ambos os métodos, a proteção depende de o cliente verificar o certificado e a identidade esperada do servidor. Se o cliente aceitar um servidor impostor, a credencial interna é entregue ao atacante; mesmo uma credencial de curta validade pode então ser apresentada ao servidor legítimo antes de expirar \cite{hue_2021_wpa2_enterprise_config,palama_2023_wifi_enterprise_attacks}.
+
+\section{FUNÇÕES DE HASH, SENHAS DE USO ÚNICO E REPLAY}
+\subsection{Funções de hash e SHA-256}
+Uma função de hash criptográfica transforma uma entrada de tamanho arbitrário em um resumo de tamanho fixo. O algoritmo SHA-256, da família \textit{Secure Hash Algorithm} (SHA), produz resumos de 256 bits \cite{nist_fips_180_4_2015}. Espera-se que seja inviável recuperar a entrada a partir do resumo ou encontrar duas entradas distintas com o mesmo resumo. A função é determinística e não utiliza chave: quem conhece a entrada reproduz o resumo. Por isso, o tamanho da saída não mede o sigilo do que foi fornecido como entrada; um resumo de 256 bits calculado sobre dados previsíveis continua previsível.
+
+\subsection{Senhas de uso único baseadas em tempo}
+Autenticadores baseados em senhas de uso único (\textit{One-Time Password} -- OTP) geram códigos válidos por um intervalo ou por uma utilização. No \textit{Time-based One-Time Password} (TOTP), o código é calculado a partir de uma chave secreta compartilhada entre cliente e servidor e de um contador derivado do horário, por meio de um código de autenticação de mensagem baseado em hash (\textit{Hash-based Message Authentication Code} -- HMAC) \cite{rfc6238_2011}. Como os dois lados calculam o mesmo valor para a mesma janela de tempo, o servidor confere o código sem que a chave trafegue. A segurança decorre do sigilo e da aleatoriedade dessa chave; a dependência do tempo, isoladamente, não a garante. Esses autenticadores exigem, portanto, cuidados com a emissão, o armazenamento e a revogação da chave.
+
+\subsection{Ataques de replay}
+Em um ataque de \textit{replay}, o adversário reapresenta uma credencial válida que capturou. A contramedida usual é impedir que um mesmo valor seja aceito mais de uma vez, registrando sua utilização. As diretrizes SP 800-63B-4 do \textit{National Institute of Standards and Technology} (NIST) distinguem resistência a \textit{replay} de resistência a \textit{phishing} e não classificam a entrada manual de OTP como resistente a \textit{phishing} \cite{nist_800_63b_2025}. A distinção é relevante: registrar o primeiro uso limita repetições posteriores, mas não impede que um atacante utilize primeiro uma credencial capturada.
+
+\section{SEPARAÇÃO DE SEGREDOS E CREDENCIAL POR DISPOSITIVO}
+Separar a credencial de rede da senha institucional limita a reutilização direta de uma credencial capturada em outros serviços. Essa separação não deve ser confundida com autenticação multifator: um identificador, como a matrícula, não constitui fator de autenticação, e um segundo fator exige a prova de posse de um segredo independente.
+
+Em uma arquitetura de provisionamento, o usuário autentica sua identidade institucional em um canal protegido e recebe uma credencial aleatória de rede vinculada a um dispositivo. O servidor mantém informações de emissão, validade e revogação, o que permite remover a autorização de um equipamento perdido sem alterar a senha institucional. Um serviço desse tipo foi implantado para o eduroam na RWTH Aachen University \cite{decker_2017_device_credentials}.
+
+\section{AMEAÇAS RELEVANTES: EVIL TWIN E PHISHING}
+Ataques de \textit{evil twin} exploram a criação de pontos de acesso que imitam redes legítimas para induzir conexões indevidas e coletar dados de autenticação. Em paralelo, campanhas de \textit{phishing} exploram engenharia social para capturar credenciais de alto valor.
+
+Estudos aplicados em WPA2-Enterprise e em cenários acadêmicos apontam que configurações inseguras e baixa validação do servidor elevam o risco de captura de credenciais \cite{bartoli_2018_evil_twin,brenza_2015_eduroam_identity_theft,hue_2021_wpa2_enterprise_config,palama_2023_wifi_enterprise_attacks}. Guias de segurança para WLAN enfatizam que o desenho de autenticação deve evitar a exposição desnecessária de credenciais institucionais e que a validação do servidor deve ser obrigatória no cliente \cite{nist_800_153_2012}.
+
+\section{VALIDAÇÃO DE SERVIDOR E HARDENING CONCEITUAL}
+Como princípio de \textit{hardening}, o cliente deve aceitar a autenticação apenas quando o servidor apresenta certificado confiável, encadeado à autoridade certificadora (\textit{Certificate Authority} -- CA) esperada e com identidade coerente com a configuração de rede. Em implantações reais, esse cuidado deve ser combinado com revogação de credenciais, validade curta e monitoramento de eventos de autenticação \cite{nist_800_63b_2025}. No plano de transporte entre elementos da infraestrutura, é recomendável proteger o tráfego RADIUS com TLS ou com sua variante para datagramas (\textit{Datagram Transport Layer Security} -- DTLS) e evitar a dependência de versões legadas de TLS \cite{rfc6614_2012,rfc7360_2014,rfc8996_2021}.
+
+O \textit{hardening} também envolve disciplina operacional: processos claros para perda de dispositivo, revogação rápida, renovação de credenciais, gestão segura de chaves EAP \cite{rfc5247_2008} e orientações de segurança aos usuários. Em conjunto, a instituição deve manter procedimentos de resposta e comunicação de incidentes compatíveis com a regulação aplicável, o que reduz a probabilidade de que um comprometimento localizado no plano de rede evolua para um incidente de maior escala envolvendo credenciais e dados pessoais \cite{anpd_regulamento_incidente_2024}.
+
+\section{CONSIDERAÇÕES FINAIS}
+Os conceitos apresentados sustentam a proposta adotada neste trabalho: autenticação Wi-Fi com credencial temporária de rede separada da senha institucional, validada por um servidor RADIUS em uma rede WPA2-Enterprise, com EAP-TTLS/PAP como método de transporte e possibilidade de evolução para EAP-TLS. Os capítulos seguintes apresentam a revisão bibliográfica, a implementação, a validação experimental e a análise dos resultados.
+
+\chapter{REVISÃO BIBLIOGRÁFICA}
+A revisão relaciona estudos sobre captura de credenciais em redes WPA2-Enterprise, propostas de separação de credenciais e o contexto acadêmico brasileiro, delimitando a contribuição experimental do trabalho.
+
+A base normativa foi apresentada no Capítulo 2 e é aqui apenas retomada. O IEEE 802.1X e as RFCs de RADIUS e EAP estruturam a comunicação entre cliente, autenticador e servidor de autenticação \cite{ieee_8021x_2020,rfc2865_2000,rfc2866_2000,rfc3579_2003,rfc3580_2003,rfc3748_2004}. Para os métodos de autenticação, há dois caminhos principais: abordagens baseadas em túnel e autenticação com certificado no cliente, com atualizações recentes para TLS 1.3 \cite{rfc5281_2008,rfc5216_2008,rfc5247_2008,rfc9190_2022,rfc9427_2023}. Os guias técnicos convergem na exigência de validação estrita do servidor, proteção do transporte RADIUS e descontinuação de protocolos legados \cite{nist_800_153_2012,nist_800_63b_2025,rfc6614_2012,rfc7360_2014,rfc8996_2021}. Os estudos discutidos a seguir mostram como essas exigências são atendidas na prática.
+
+\section{ESTUDOS SOBRE CAPTURA DE CREDENCIAIS EM WPA2-ENTERPRISE}
+\citeonline{brenza_2015_eduroam_identity_theft} investigaram o roubo de identidade no eduroam. Os autores apresentam um ataque de intermediário executado em tempo real, com uma versão modificada do \texttt{hostapd}, capaz de autenticar usuários em EAP-TTLS/PAP e em EAP-TTLS/MSCHAPv2 sem quebrar a senha e, portanto, sem atrasos perceptíveis. Em um estudo prático com cerca de 350 usuários e 507 dispositivos, 52\% dos aparelhos testados mostraram-se vulneráveis. As causas apontadas são manuais de configuração incorretos ou incompletos e a ausência, nos dispositivos, do certificado raiz necessário para autenticar a rede. O trabalho propõe contramedidas no cliente e na infraestrutura, entre elas a verificação automatizada da configuração dos dispositivos.
+
+\citeonline{bartoli_2018_evil_twin} argumentam que o risco de ataques de \textit{evil twin} em WPA2-Enterprise é subestimado. Um dispositivo que se autentica com usuário e senha pode entregar essas credenciais a um ponto de acesso fraudulento, e o problema se agrava em um cenário no qual as organizações adotam autenticação única e os dispositivos pessoais se conectam automaticamente com credenciais corporativas. Os autores sugerem uma direção para elevar a segurança sem reformular os protocolos existentes.
+
+Em escala mais ampla, \citeonline{hue_2021_wpa2_enterprise_config} realizaram um estudo de medição sobre instituições de ensino superior. A partir de 7.045 instituições em 54 países e regiões, coletaram 7.275 instruções de configuração publicadas por 2.061 delas. A maioria das instruções leva a configurações inseguras, e 85,7\% dessas instituições ficam sujeitas ao roubo de credenciais por \textit{evil twin} em ao menos um sistema operacional. Entre as instituições que não utilizam instaladores de perfil, 97,2\% prescrevem ao menos uma instrução insegura. O estudo identifica ainda fragilidades no desenho das interfaces de configuração dos principais sistemas operacionais e observa que, na maioria dos casos, a autenticação da rede reutiliza a credencial dos demais serviços da organização.
+
+\citeonline{palama_2023_wifi_enterprise_attacks} reforçam esse diagnóstico ao observar, em experimentos de roubo de credenciais, que fatores de usabilidade e a conscientização do usuário influenciam diretamente a exposição de credenciais.
+
+Em conjunto, esses estudos mostram um padrão recorrente: a fragilidade mais crítica não está apenas no protocolo, mas na combinação entre configuração permissiva do cliente, validação insuficiente do certificado do servidor e reutilização de credenciais de alto valor.
+
+\section{SEPARAÇÃO DE CREDENCIAIS COMO RESPOSTA}
+Como resposta a esse risco, \citeonline{decker_2017_device_credentials} descrevem o serviço implantado na RWTH Aachen University, no qual cada usuário cria, por uma interface web, credenciais específicas por dispositivo para o eduroam. Essas credenciais são geradas aleatoriamente e podem ser desativadas individualmente. Por não coincidirem com a senha dos demais serviços, limitam o alcance de uma captura: o atacante obtém acesso à rede, mas não ao correio eletrônico ou ao sistema acadêmico. A abordagem não elimina a necessidade de o cliente validar o servidor, mas reduz o valor do que pode ser capturado.
+
+\section{CONTEXTO FEDERADO ACADÊMICO E RECORTE BRASILEIRO}
+A arquitetura eduroam descreve como a autenticação é encaminhada em domínios federados, cenário aderente à mobilidade universitária entre campi e instituições \cite{rfc7593_2015,rnp_servicos_2026}. No Brasil, a CAFe complementa esse ecossistema ao estruturar a federação de identidade acadêmica em larga escala \cite{rnp_servicos_2026}, e a documentação do serviço registra o uso das mesmas credenciais dos sistemas internos de cada instituição \cite{rnp_eduroam_faq_2026}.
+
+Esse contexto ganha relevância diante da dimensão do sistema de ensino superior e do arcabouço regulatório de proteção de dados, no qual a redução da exposição de segredos institucionais e a capacidade de resposta a incidentes são centrais \cite{inep_censo_superior_2024,brasil_lgpd_2018,anpd_regulamento_incidente_2024}.
+
+\section{COMPARATIVO DOS ESTUDOS}
+O Quadro~\ref{qua:comparativo} resume os trabalhos discutidos e situa a prova de conceito em relação a eles.
+
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Comparativo dos estudos relacionados e deste trabalho.}
+\label{qua:comparativo}
+\begin{tabularx}{\textwidth}{|p{0.17\textwidth}|p{0.17\textwidth}|X|X|}
+\hline
+Trabalho & Natureza & Abordagem & Principal resultado \\
+\hline
+Brenza, Pawlowski e Pöpper (2015) & Ataque e estudo prático & Ponto de acesso falso contra usuários do eduroam, com cerca de 350 usuários e 507 dispositivos. & 52\% dos dispositivos vulneráveis; causa em manuais e certificados ausentes. \\
+\hline
+Bartoli, Medvet e Onesti (2018) & Análise de risco & Discussão do \textit{evil twin} em WPA2-Enterprise diante de autenticação única e dispositivos pessoais. & Risco subestimado; propõe direção sem reformular os protocolos. \\
+\hline
+Hue et al. (2021) & Estudo de medição & 7.275 instruções de configuração de 2.061 instituições em 54 países e regiões. & 85,7\% das instituições sujeitas a roubo de credenciais em ao menos um sistema. \\
+\hline
+Palamà et al. (2023) & Experimentos com usuários & Ataques de roubo de credenciais em redes Wi-Fi Enterprise. & Usabilidade e conscientização influenciam a exposição de credenciais. \\
+\hline
+Decker, Politze e Renner (2017) & Solução implantada & Credenciais aleatórias por dispositivo, criadas e desativadas pelo usuário em interface web. & Credencial de rede sem valor para os demais serviços da universidade. \\
+\hline
+Este trabalho & Prova de conceito & Credencial temporária gerada no aparelho e validada por programa externo ao servidor RADIUS, com uso único. & Primeiro acesso de ponta a ponta sem a senha institucional; requisitos de evolução delimitados. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Os quatro primeiros trabalhos diagnosticam o problema: mostram como e com que frequência credenciais institucionais são expostas. Os dois últimos tratam da resposta. A proposta de \citeonline{decker_2017_device_credentials} e a deste trabalho partem do mesmo princípio, o de que a credencial apresentada à rede não deve ser a senha dos demais serviços. Diferem na forma: na primeira, a credencial é estática, aleatória e emitida por dispositivo em um serviço web; nesta, a credencial é temporária, calculada no próprio aparelho e aceita uma única vez, o que desloca o esforço para a integração de um validador ao servidor RADIUS. A emissão por dispositivo, presente naquele serviço, é tratada aqui como requisito de evolução.
+
+A leitura conjunta desses eixos orienta quatro decisões deste projeto: separar segredos institucionais e de rede, preservar a validação do servidor, definir o ciclo de vida de futuras credenciais por dispositivo e avaliar os limites da integração antes de alegar proteção efetiva.
+
+\section{DELIMITAÇÃO DA REVISÃO E CONTRIBUIÇÃO}
+Esta revisão é narrativa e orientada ao problema de engenharia. Foram considerados padrões de protocolo, guias oficiais e estudos diretamente relacionados à captura de credenciais em redes Enterprise, sem protocolo de busca sistemática. O conjunto selecionado não pretende, portanto, esgotar as soluções existentes.
+
+A contribuição do trabalho é aplicada: construir componentes verificáveis, explicitar as interfaces de integração e discutir quais propriedades são obtidas pela separação da senha institucional e quais exigem outros mecanismos. Os estudos de captura de credenciais fundamentam o modelo de ameaças, enquanto o código e os testes do projeto fornecem evidências sobre seu funcionamento.
+
+\chapter{DESENVOLVIMENTO}
+Este capítulo descreve o recorte experimental, os critérios de avaliação e a implementação do aplicativo e dos serviços de autenticação.
+
+
+\section{ESCOPO DA PROVA DE CONCEITO}
+A implementa\c{c}\~ao investiga o uso de uma credencial tempor\'aria de rede calculada pelo cliente e verific\'avel pelo servidor. O aplicativo n\~ao solicita a senha institucional. O backend consulta um cadastro que associa matr\'icula a nome, CPF e nascimento, reproduz o algoritmo e decide se a credencial pode ser aceita. Esse cadastro \'e uma pr\'e-condi\c{c}\~ao do experimento; o preenchimento do formul\'ario no celular n\~ao cria uma conta no servidor nem comprova identidade.
+
+O escopo inclui gera\c{c}\~ao, verifica\c{c}\~ao temporal, persist\^encia protegida no cliente, controle de primeiro uso e configura\c{c}\~ao de integra\c{c}\~ao RADIUS para laborat\'orio. N\~ao inclui autentica\c{c}\~ao institucional, emiss\~ao de credenciais por dispositivo, distribui\c{c}\~ao de certificados ou configura\c{c}\~ao autom\'atica do Wi-Fi. Essa delimita\c{c}\~ao evita atribuir ao aplicativo responsabilidades que pertencem ao servidor, ao sistema operacional ou a uma etapa ainda n\~ao implementada.
+
+\section{PROCEDIMENTO METODOLÓGICO}
+O trabalho adota abordagem aplicada, com desenvolvimento de software e avalia\c{c}\~ao funcional controlada. O procedimento foi organizado em cinco atividades: levantamento dos requisitos a partir do problema e da literatura; inspe\c{c}\~ao dos componentes existentes; defini\c{c}\~ao de contratos de entrada e sa\'ida; implementa\c{c}\~ao e testes determin\'isticos; an\'alise dos resultados frente ao modelo de amea\c{c}as.
+
+Na verifica\c{c}\~ao do algoritmo, o hor\'ario \'e fornecido explicitamente aos testes. Essa decis\~ao permite repetir casos na virada de minutos, dias e anos sem depender do momento de execu\c{c}\~ao. O mesmo conjunto de vetores fict\'icios \'e usado em JavaScript e Python. Al\'em de comparar resultados conhecidos, um teste Python executa o m\'odulo JavaScript utilizado pelo app, evitando que duas implementa\c{c}\~oes de teste independentes concordem entre si enquanto divergem do c\'odigo de produ\c{c}\~ao.
+
+Nos testes unitários de persistência, dependências externas são substituídas por objetos controlados. O substituto do banco simula consulta, transação, registro e falhas. O substituto do armazenamento mobile verifica a ordem das operações de migração. Esses testes permitem inspecionar respostas a falhas, mas não comprovam concorrência do InnoDB ou proteção criptográfica do armazenamento nativo. A rodada integrada de novembro acrescentou execução com MariaDB real, conforme a Seção~\ref{sec:resultados-rede}.
+
+A exportação da aplicação Android verifica a resolução dos módulos e a geração do bundle. A validação com serviços reais foi realizada em etapa adicional, utilizando Debian/WSL2, MariaDB, FreeRADIUS, certificados locais e \texttt{eapol\_test}. Os processos de autenticação foram exercitados em loopback; associação ao AP, DHCP e tráfego Wi-Fi não integraram essa montagem e foram observados depois, no acesso pela rede física descrito na Seção~\ref{sec:resultado-fisico}. Os limites temporais receberam horários explícitos no validador, e as falhas de commit foram instrumentadas sobre conexões reais. Não foram coletadas medidas com participantes, taxas de sucesso em uma rede universitária ou resultados de ataques contra terceiros.
+
+\section{ESTRATÉGIA INCREMENTAL E REGISTRO DA PESQUISA}
+\label{sec:marcos}
+A avaliação é organizada em sete marcos, de M0 a M6, que distinguem o funcionamento dos componentes da integração à rede sem fio. Cada marco associa uma questão experimental a critérios observáveis. A sequência constitui uma estrutura de avaliação, e não uma afirmação de que todas as etapas foram executadas. A situação de cada marco é apresentada na Seção~\ref{sec:situacao-marcos}.
+
+\subsection{M0: problema, requisitos e ambiente experimental}
+M0 delimita a pergunta de pesquisa, os ativos, as ameaças e o ambiente. O inventário abrange versões de software, dispositivo Android, infraestrutura de autenticação e condições de sincronização. Os ensaios utilizam dados fictícios. A descrição do laboratório permite reproduzir os testes locais; a topologia física foi exercitada em um primeiro acesso, conforme a Seção~\ref{sec:resultado-fisico}.
+
+\subsection{M1: conectividade Wi-Fi básica}
+M1 estabelece a referência de conectividade: associação ao ponto de acesso, obtenção de endereço IP e comunicação com um serviço local conhecido. O critério de êxito exige as três observações no mesmo ensaio, com identificação da configuração de segurança utilizada. Acesso à Internet não é requisito. Esse marco distingue falhas de rádio e endereçamento de falhas de autenticação. A associação, o endereço IP e a comunicação local foram observados no ensaio físico de 21/11/2026.
+
+\subsection{M2: conectividade com WPA2-Personal}
+M2 prevê a comparação entre tentativas com chave compartilhada correta e incorreta, sem participação do validador Python ou do FreeRADIUS. O critério combina comunicação local no caso positivo e recusa no caso negativo, sem reconexão automática por perfil previamente salvo. O ensaio permanece planejado e serve de referência para a posterior configuração Enterprise.
+
+\subsection{M3: aplicativo e credencial temporária em isolamento}
+M3 avalia normalização, equivalência entre JavaScript e Python, janelas UTC, atualização da interface e persistência local. Os testes automatizados e nativos são registrados separadamente, pois cobrem propriedades distintas. As Seções~\ref{sec:algoritmo} e~\ref{sec:app} descrevem a implementação. A execução em um aparelho sustenta os comportamentos observados, sem generalização para outros dispositivos ou para os primeiros quadros da retomada do aplicativo.
+
+\subsection{M4: backend com PAP em laboratório local}
+M4 avalia a cadeia FreeRADIUS, módulo externo, Python e MariaDB por PAP em loopback. O critério de êxito exige aceitação de token válido ainda não consumido, persistência do primeiro uso e rejeição de reutilização, token incorreto, cadastro inexistente e falhas de gravação. A concorrência é avaliada por requisições independentes com a mesma credencial. Um \texttt{Access-Accept} local demonstra a decisão do backend, sem comprovar conectividade Wi-Fi.
+
+\subsection{M5: WPA2-Enterprise com credencial de referência}
+M5 prevê uma referência física com EAP-TTLS/PAP e credencial estática fictícia, para isolar AP, \textit{supplicant}, servidor EAP e certificados. A referência exige política PAP própria, pois o servidor experimental espera o formato do token. Os critérios incluem conexão válida e rejeições por senha, CA e nome de servidor incorretos; nos dois últimos casos, a negociação precisa terminar antes do envio da credencial interna. Esse marco permanece planejado.
+
+\subsection{M6: integração Enterprise com token e limites operacionais}
+M6 reúne os componentes utilizando matrícula como identidade interna e token como senha PAP. A integração completa exige correlação entre tentativa no dispositivo, negociação EAP, decisão do validador, registro no banco e comunicação local. Primeiro acesso, reconexão, reautenticação e continuidade da sessão são critérios distintos. Os ensaios TTLS em loopback avaliam o protocolo; os ensaios físicos de 21/11 e 27/11 acrescentam a observação do primeiro acesso e a rejeição de uma reconexão com token consumido, sem concluir os critérios de reautenticação e de confiança negativa no Android. A continuidade de uma sessão após a expiração do token também não equivale à aceitação de uma nova autenticação com token expirado.
+
+\subsection{Rastreabilidade dos ensaios}
+Os registros vinculam objetivo, pré-condições, versões, procedimento, resultado esperado, observação, data e evidências identificáveis. Configurações exportadas são sanitizadas, e novas execuções preservam os registros anteriores. Os estados planejado, preparado, ensaiado com êxito e parcialmente alcançado distinguem preparação de execução e sucesso local de integração completa. Resultados inconclusivos e tentativas inválidas não são contabilizados como aprovações.
+
+\section{MODELO DE AMEAÇAS}
+\label{sec:ameacas}
+Os ativos considerados s\~ao a senha institucional, o cadastro pessoal, o token tempor\'ario, a decis\~ao de acesso e os registros de utiliza\c{c}\~ao. O advers\'ario pode conhecer o algoritmo, obter atributos pessoais, operar um ponto de acesso malicioso ou apresentar um token capturado. N\~ao se assume sigilo do c\'odigo como requisito de prote\c{c}\~ao.
+
+O funcionamento esperado pressup\~oe integridade do cliente, do servidor e do cadastro, al\'em de rel\'ogios suficientemente sincronizados. Se o sistema operacional do aparelho ou o servidor estiver comprometido, o atacante pode acessar dados e alterar decis\~oes fora do alcance do controle proposto. O Quadro~\ref{qua:ameacas} relaciona amea\c{c}as, controles e limites.
+
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Amea\c{c}as e alcance dos controles da PoC.}
+\label{qua:ameacas}
+\begin{tabularx}{\textwidth}{|p{0.22\textwidth}|X|X|}
+\hline
+Amea\c{c}a & Controle considerado & Limita\c{c}\~ao \\
+\hline
+Reuso da senha institucional & A senha n\~ao integra o fluxo implementado. & N\~ao impede \textit{phishing} em outros servi\c{c}os. \\
+\hline
+Token j\'a utilizado & Registro de primeiro uso e unicidade no banco. & N\~ao impede que o atacante seja o primeiro a apresentar o token. \\
+\hline
+Conhecimento dos dados pessoais & Nenhum segredo aleat\'orio \'e usado no algoritmo atual. & Permite calcular tokens futuros; permanece vulner\'avel. \\
+\hline
+Servidor Wi-Fi impostor & CA e nome esperado no perfil EAP do cliente. & Rejei\c{c}\~oes observadas apenas no cliente de teste; no Android, s\'o o acesso com a CA de laborat\'orio instalada foi ensaiado. \\
+\hline
+Falha de persist\^encia & Rejei\c{c}\~ao quando o uso n\~ao pode ser registrado. & Preserva a restri\c{c}\~ao de acesso, com perda de disponibilidade. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+A prote\c{c}\~ao de armazenamento local e a restri\c{c}\~ao dos dados transmitidos atendem a partes diferentes do problema. O uso de SecureStore reduz exposi\c{c}\~ao na persist\^encia do app, mas o token copiado passa pela \'area de transfer\^encia. O backend continua necessitando de acesso aos atributos pessoais. A PoC, portanto, n\~ao elimina o tratamento desses dados nem permite afirmar anonimato.
+
+\section{ARQUITETURA E ORGANIZAÇÃO}
+O código-fonte, os vetores de teste e os registros dos ensaios citados no Capítulo 5 estão reunidos no repositório do projeto\footnote{Disponível em: \url{https://github.com/giovannikvothe/TCC---Giovanni-Almeida}.}. O diret\'orio \texttt{app} cont\'em a interface Expo/React Native e os m\'odulos de gera\c{c}\~ao e armazenamento. O diret\'orio \texttt{server} cont\'em o validador Python, o schema MariaDB, a migra\c{c}\~ao de anti-\textit{replay} e a configura\c{c}\~ao FreeRADIUS. O diret\'orio \texttt{test-vectors} re\'une entradas fict\'icias e sa\'idas esperadas compartilhadas. Os documentos de contexto e teste, assim como o changelog, registram decis\~oes e permitem relacionar altera\c{c}\~oes do software \`a descri\c{c}\~ao do trabalho.
+
+A Figura~\ref{fig:arquitetura} apresenta os componentes e o caminho percorrido pela credencial, do aplicativo ao banco de dados.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Arquitetura da prova de conceito e caminho da credencial.}
+\label{fig:arquitetura}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  comp/.style={draw, rounded corners=2pt, text width=2.7cm, minimum height=1.3cm, align=center, fill=white},
+  grupo/.style={draw, dashed, rounded corners=3pt, inner sep=9pt},
+  seta/.style={->, thick},
+  rot/.style={font=\footnotesize, align=center}]
+\node[comp] (app) at (0,0) {Aplicativo\\gera o token};
+\node[comp] (sup) at (5.9,0) {Wi-Fi do Android\\(\textit{supplicant})};
+\node[comp] (ap) at (11.8,0) {Ponto de acesso\\WPA2-Enterprise};
+\node[comp] (rad) at (11.8,-3.6) {FreeRADIUS\\(servidor EAP)};
+\node[comp] (val) at (5.9,-3.6) {Validador\\Python};
+\node[comp] (db) at (0,-3.6) {MariaDB\\cadastro e registro de uso};
+\node[grupo, fit=(app)(sup), label={[font=\footnotesize\itshape]above:Celular}] {};
+\node[grupo, fit=(rad)(val)(db), label={[font=\footnotesize\itshape]below:Servidor de autenticação}] {};
+\draw[seta] (app) -- node[rot, above]{token copiado} node[rot, below]{pelo usuário} (sup);
+\draw[seta, <->] (sup) -- node[rot, above]{EAP-TTLS/PAP} node[rot, below]{matrícula e token} (ap);
+\draw[seta, <->] (ap) -- node[rot, right]{RADIUS\\UDP 1812} (rad);
+\draw[seta, <->] (rad) -- node[rot, above]{módulo \texttt{exec}} node[rot, below]{aceita ou rejeita} (val);
+\draw[seta, <->] (val) -- node[rot, above]{SQL} (db);
+\end{tikzpicture}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026).}
+\end{figure}
+
+A fronteira principal de integra\c{c}\~ao \'e a dupla matr\'icula e token. A matr\'icula seleciona o cadastro no servidor, mas n\~ao participa do c\'alculo criptogr\'afico. Duas instala\c{c}\~oes com os mesmos dados geram a mesma credencial na mesma janela. N\~ao h\'a identificador de dispositivo, chave espec\'ifica da instala\c{c}\~ao ou prova de posse nessa rela\c{c}\~ao.
+
+No fluxo de laborat\'orio, um cliente \texttt{radtest} envia os atributos ao servidor virtual \texttt{token-auth}, que aciona o validador e recebe uma decis\~ao. No fluxo Wi-Fi, o autenticador encaminha EAP ao servidor RADIUS, o t\'unel TLS \'e estabelecido e apenas a fase interna PAP aciona esse mesmo validador. A exist\^encia do primeiro fluxo n\~ao demonstra, por si s\'o, o segundo; sua execu\c{c}\~ao f\'isica est\'a descrita na Se\c{c}\~ao~\ref{sec:resultado-fisico}.
+
+\section{ALGORITMO EXPERIMENTAL}
+A regra de geração combina normalização determinística dos atributos e uma janela temporal comum às implementações JavaScript e Python. As etapas e a política de tolerância são descritas a seguir.
+\label{sec:algoritmo}
+\subsection{Normaliza\c{c}\~ao das entradas}
+O nome \'e convertido para min\'usculas e normalizado com decomposi\c{c}\~ao Unicode NFKD. Marcas combinantes de acentua\c{c}\~ao, h\'ifens e ap\'ostrofos s\~ao removidos; espa\c{c}os delimitam as partes. A vers\~ao atual aceita apenas letras latinas que resultem em \texttt{a} a \texttt{z}. Essa restri\c{c}\~ao torna expl\'icito o comportamento do prot\'otipo e constitui uma limita\c{c}\~ao de abrang\^encia para nomes que utilizem outros alfabetos.
+
+O primeiro sobrenome corresponde, por defini\c{c}\~ao do algoritmo, \`a segunda parte do nome. Assim, uma part\'icula como \textit{de} ocupa essa posi\c{c}\~ao. O programa n\~ao faz an\'alise sem\^antica de sobrenomes. A documenta\c{c}\~ao dessa conven\c{c}\~ao \'e necess\'aria para que os dois lados reproduzam a mesma sequ\^encia.
+
+A data de nascimento deve representar uma data existente. O gerador aceita os formatos dia/m\^es/ano e ISO, al\'em de ano isolado para compatibilidade com chamadas anteriores; o formul\'ario exige data completa e rejeita datas futuras. O CPF tem a pontua\c{c}\~ao removida e deve conter onze d\'igitos ASCII. A valida\c{c}\~ao de formato n\~ao confirma a titularidade desses dados, e o prot\'otipo n\~ao verifica d\'igitos verificadores do CPF.
+
+\subsection{Constru\c{c}\~ao do token e janela temporal}
+A sequ\^encia inicial tem onze caracteres: primeira e \'ultima letras do primeiro nome; \'ultimo d\'igito do ano de nascimento escrito por extenso e completado at\'e seis caracteres; e tr\^es letras iniciais da segunda parte do nome, completadas quando necess\'ario. Os preenchimentos repetem, respectivamente, as sequ\^encias \texttt{abcdef} e \texttt{xyz}.
+
+Cada caractere dessa sequ\^encia recebe um deslocamento circular no alfabeto, determinado pelo d\'igito correspondente do CPF. Essa transforma\c{c}\~ao \'e uma varia\c{c}\~ao did\'atica da cifra de C\'esar. Ela n\~ao \'e tratada como cifra moderna nem como mecanismo suficiente de autentica\c{c}\~ao.
+
+Seja $t$ o tempo em segundos desde a \'epoca Unix e $\Delta=600$ segundos. O in\'icio da janela \'e definido por:
+\begin{equation}
+w(t)=\Delta\left\lfloor\frac{t}{\Delta}\right\rfloor.
+\end{equation}
+A representa\c{c}\~ao UTC de $w(t)$ \'e concatenada ao resultado da transforma\c{c}\~ao. Seja $D$ o conjunto de dados normalizados, $C(D)$ a sequ\^encia transformada e $S(w)$ a serializa\c{c}\~ao temporal. O token \'e:
+\begin{equation}
+T(D,t)=\operatorname{SHA256}\bigl(C(D)\,\|\,S(w(t))\bigr).
+\end{equation}
+O resultado \'e apresentado em 64 caracteres hexadecimais. Por exemplo, uma gera\c{c}\~ao \`as 16:34 UTC utiliza a janela iniciada \`as 16:30 e a validade nominal termina \`as 16:40. Gerar novamente antes dessa mudan\c{c}a produz exatamente o mesmo token.
+
+O Quadro~\ref{qua:exemplo-token} aplica a regra a um cadastro fictício dos vetores de teste, com os valores produzidos pela implementação.
+
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Exemplo de construção do token para um cadastro fictício.}
+\label{qua:exemplo-token}
+\begin{tabularx}{\textwidth}{|p{0.42\textwidth}|X|}
+\hline
+Etapa & Valor \\
+\hline
+Nome, nascimento e CPF informados & Maria Silva Santos; 15/05/1995; 123.456.789-01 \\
+\hline
+Horário da geração & 26/07/2026, 16h34min45s UTC \\
+\hline
+Nome normalizado & \texttt{maria}, \texttt{silva}, \texttt{santos} \\
+\hline
+Primeira e última letras do primeiro nome & \texttt{m}, \texttt{a} \\
+\hline
+Último dígito do ano (5) por extenso, completado até seis caracteres & \texttt{cincoa} \\
+\hline
+Três letras iniciais da segunda parte do nome & \texttt{sil} \\
+\hline
+Sequência inicial & \texttt{macincoasil} \\
+\hline
+Deslocamentos, dados pelos dígitos do CPF & 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1 \\
+\hline
+Sequência deslocada & \texttt{ncfmsivibim} \\
+\hline
+Início da janela serializado & \texttt{20260726T163000000Z} \\
+\hline
+Entrada da função de hash & \texttt{ncfmsivibim20260726T163000000Z} \\
+\hline
+Token (SHA-256 em hexadecimal) & \texttt{8fbc1447e763070a82709a491e88be71}\newline\texttt{37b954a00fa4c0c40a2e97daed7bd551} \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+A sa\'ida de SHA-256 tem 256 bits, mas esse tamanho n\~ao representa a entropia dos dados de entrada. Quem conhece o nome, o CPF e o ano pode reproduzir $T(D,t)$ para qualquer janela. Nem a transforma\c{c}\~ao alfab\'etica nem o hash introduzem um segredo desconhecido do atacante. Por isso, a regra \'e analisada como artefato experimental e n\~ao como alternativa criptogr\'afica ao TOTP ou \`a autentica\c{c}\~ao por certificado.
+
+\subsection{Toler\^ancia e expira\c{c}\~ao}
+O servidor verifica a janela corrente. Durante os primeiros $g$ segundos da janela, tamb\'em verifica a anterior; durante os \'ultimos $g$ segundos, verifica a seguinte. A toler\^ancia padr\~ao \'e $g=30$, configur\'avel entre zero e 299 segundos. Esse limite impede que uma configura\c{c}\~ao excessiva amplie a aceita\c{c}\~ao para janelas adjacentes durante todo o intervalo.
+
+A toler\^ancia ajuda a lidar com pequenas diferen\c{c}as de rel\'ogio e com o tempo de copiar e apresentar uma credencial, mas amplia seu intervalo de aceita\c{c}\~ao. Considerando os dois extremos, um token pode ser aceito ao longo de at\'e $\Delta+2g$ segundos, correspondentes a onze minutos na configura\c{c}\~ao padr\~ao. O aplicativo exibe a validade nominal, sem prometer os segundos adicionais de toler\^ancia.
+
+Expirar um token impede uma nova valida\c{c}\~ao fora da janela; isso n\~ao encerra uma sess\~ao de rede j\'a estabelecida. Limites de sess\~ao, reautentica\c{c}\~ao e desconex\~ao dependem de pol\'iticas do RADIUS e do autenticador, ainda n\~ao implementadas no prot\'otipo.
+
+\section{VALIDADOR E CONTROLE DE PRIMEIRO USO}
+O validador rejeita identidades fora do formato de um a vinte d\'igitos e tokens que n\~ao tenham 64 caracteres hexadecimais antes de acessar o banco. A consulta de usu\'ario \'e parametrizada, e a compara\c{c}\~ao entre o token recebido e o calculado emprega uma fun\c{c}\~ao de compara\c{c}\~ao em tempo constante. Configura\c{c}\~oes inv\'alidas ou falhas de banco resultam em rejei\c{c}\~ao.
+
+A leitura dos dados ocorre com \texttt{autocommit} habilitado. O registro de primeiro uso inicia uma transa\c{c}\~ao expl\'icita separada, em isolamento \texttt{READ COMMITTED}. Essa separa\c{c}\~ao corrige um problema identificado na inspe\c{c}\~ao: uma consulta de usu\'ario podia deixar uma transa\c{c}\~ao impl\'icita aberta e impedir o in\'icio da transa\c{c}\~ao anti-\textit{replay}.
+
+O registro guarda a matr\'icula, o instante de utiliza\c{c}\~ao, a expira\c{c}\~ao e uma impress\~ao SHA-256 do token apresentado. Armazenar a impress\~ao, em vez da pr\'opria credencial copi\'avel, evita manter o token diretamente reutiliz\'avel nessa tabela. Registros da implementa\c{c}\~ao anterior, que guardavam o token, continuam sendo consultados para preservar o bloqueio de reutiliza\c{c}\~ao durante a transi\c{c}\~ao.
+
+Uma restri\c{c}\~ao de unicidade impede a confirma\c{c}\~ao de dois registros com a mesma impress\~ao. A valida\c{c}\~ao s\'o retorna sucesso ap\'os a confirma\c{c}\~ao da grava\c{c}\~ao. A tabela remove registros expirados durante opera\c{c}\~oes posteriores de valida\c{c}\~ao; por isso, implementa reten\c{c}\~ao tempor\'aria para \textit{replay}, e n\~ao um hist\'orico permanente de auditoria.
+
+O controle \'e intencionalmente restritivo: um token consumido n\~ao pode ser apresentado novamente, mesmo pelo usu\'ario leg\'itimo. O cliente funciona offline e n\~ao recebe informa\c{c}\~ao de consumo. Essa decis\~ao permite estudar primeiro uso, mas pode prejudicar reconex\~ao e reautentica\c{c}\~ao. Uma retransmiss\~ao id\^entica de pacote RADIUS tamb\'em deve ser distinguida de uma nova autentica\c{c}\~ao, pois o servidor pode responder \`a retransmiss\~ao a partir de cache.
+
+\section{BACKEND: FREERADIUS, TRANSMISSÃO E AUTENTICAÇÃO}
+\label{sec:backend}
+\subsection{Componentes e fronteiras de responsabilidade}
+O backend da PoC combina FreeRADIUS, um processo Python e MariaDB, conforme a Figura~\ref{fig:arquitetura}. FreeRADIUS recebe requisições e conduz a política de autenticação; Python verifica a credencial temporal e registra seu consumo; MariaDB mantém o cadastro e o controle de primeiro uso. Não existe API HTTP de login ou envio direto do app ao Python. O app calcula a credencial offline, e o fluxo Wi-Fi depende do \textit{supplicant} do sistema operacional para apresentá-la à rede.
+
+Dois fluxos chegam ao mesmo validador: PAP local, usado nos ensaios em loopback, e EAP-TTLS/PAP, usado com o cliente de teste \texttt{eapol\_test} e na rede física. Os resultados de cada um estão nas Seções~\ref{sec:resultados-rede} e~\ref{sec:resultado-fisico}.
+
+\subsection{Fluxo PAP local e interface com o validador}
+O servidor virtual \texttt{token-auth} escuta em \texttt{127.0.0.1:18130}, restrito ao próprio host. O fluxo é o seguinte:
+\begin{enumerate}
+\item O cliente de teste envia um \texttt{Access-Request} RADIUS/UDP com matrícula em \texttt{User-Name} e token em \texttt{User-Password}. O cliente RADIUS local é cadastrado no servidor com um segredo compartilhado.
+\item A seção \texttt{authorize} exige os dois atributos e verifica seus formatos. Em seguida, seleciona \texttt{Auth-Type := token\_validation}; a seção \texttt{authenticate} invoca o módulo externo.
+\item O módulo \texttt{exec} aguarda o wrapper, exporta atributos da requisição por variáveis de ambiente e recolhe atributos de resposta pela saída padrão, com limite de execução de dez segundos. O wrapper inicia Python com \texttt{--radius-env}, sem colocar matrícula ou token nos argumentos nem lê-los da entrada padrão.
+\item Python lê \texttt{USER\_NAME} e \texttt{USER\_PASSWORD}, consulta o banco e tenta confirmar o primeiro uso. Devolve \texttt{Reply-Message} na saída padrão e termina com código zero para sucesso ou um para rejeição. FreeRADIUS interpreta esse retorno e produz a resposta RADIUS.
+\end{enumerate}
+O contrato de exportação de atributos e de retorno do processo segue a documentação do módulo \texttt{exec} e seu exemplo \texttt{echo} da linha 3.2.x \cite{freeradius_exec_vars,freeradius_exec_v3,freeradius_echo_v3}. A decisão é dada pelo código de retorno do processo, e não pela mensagem textual.
+
+O arquivo \texttt{.env}, lido diretamente pelo Python, fornece os parâmetros do banco. A conexão utiliza UTC, \texttt{autocommit} e limite de cinco segundos para ser estabelecida. O acesso SQL é feito por \texttt{mysql.connector}, sem o módulo SQL do FreeRADIUS. As consultas e a transação de consumo foram descritas na seção anterior.
+
+\subsection{Fluxo Enterprise e mensagens de autenticação}
+No fluxo Enterprise, o Android é o \textit{supplicant}, o AP é o autenticador e cliente RADIUS, e o FreeRADIUS é o servidor EAP. A sequência geral é a da Figura~\ref{fig:fluxo-8021x}; na montagem deste trabalho, ela se realiza da seguinte forma:
+\begin{enumerate}
+\item O AP transporta as mensagens EAP no atributo \texttt{EAP-Message} de requisições RADIUS enviadas à porta UDP 1812 do servidor, acompanhadas de \texttt{Message-Authenticator} \cite{rfc3579_2003}.
+\item O método EAP-TTLS estabelece um túnel TLS entre \textit{supplicant} e servidor. O cliente verifica a cadeia de confiança e o nome esperado do servidor e somente depois envia matrícula e token como identidade e senha PAP internas, protegidas pelo túnel \cite{rfc5281_2008}.
+\item FreeRADIUS decifra os atributos internos e encaminha a requisição ao servidor virtual \texttt{token-auth}, que chama o mesmo validador do fluxo PAP, sem novo envio UDP. No FreeRADIUS 3.2.x, essa seleção é feita pelo parâmetro \texttt{virtual\_server} da configuração TTLS, e PAP é a fase interna escolhida no perfil do cliente \cite{freeradius_eap_v3,freeradius_inner_tunnel}.
+\item Concluída a autenticação, o servidor retorna aceitação ou rejeição ao AP. Em caso de sucesso, estação e AP estabelecem as chaves do enlace, e o endereçamento ocorre em seguida \cite{rfc3580_2003,wpa_supplicant_documentacao}.
+\end{enumerate}
+O token é validado uma única vez por autenticação, quando a credencial interna é entregue; os pacotes intermediários da negociação não representam novos usos.
+
+\subsection{Onde ocorrem cifragem, decifragem e comparação}
+No algoritmo da PoC, SHA-256 é uma função de hash: não existe operação de descriptografar seu resultado. O validador recupera os atributos do cadastro, reproduz o cálculo para as janelas admissíveis e compara os valores com \texttt{hmac.compare\_digest}, uma função de comparação em tempo constante.
+
+O Quadro~\ref{qua:protecao-trechos} separa os mecanismos de proteção envolvidos. O túnel de autenticação, o transporte entre equipamentos e o enlace de dados possuem extremidades diferentes.
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Responsabilidades de proteção nos fluxos estudados.}
+\label{qua:protecao-trechos}
+\begin{tabularx}{\textwidth}{|p{0.22\textwidth}|X|X|}
+\hline
+Trecho ou operação & Mecanismo & Responsável e limite \\
+\hline
+Token experimental & Hash e comparação. & App e Python; não cifra mensagens nem dados pessoais. \\
+\hline
+PAP local em RADIUS/UDP & Ocultação do atributo de senha com segredo RADIUS. & Cliente de teste e FreeRADIUS; não cifra o pacote completo. \\
+\hline
+Autenticação TTLS/PAP & TLS protege a fase interna. & Supplicant e FreeRADIUS; o servidor termina o túnel e recebe a credencial. \\
+\hline
+Dados do enlace WPA2 & CCMP com chaves negociadas. & Estação e AP; não oferece proteção até um serviço remoto. \\
+\hline
+Transporte RADIUS com TLS & Canal TLS entre pares RADIUS. & Exige configuração e suporte próprios; não utilizado na montagem. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Em RADIUS/UDP, a ocultação de \texttt{User-Password} utiliza o segredo compartilhado e não protege os demais atributos do pacote \cite{rfc2865_2000}. Em TTLS/PAP, a proteção da senha interna decorre do túnel TLS, de modo que o AP, que apenas encaminha EAP, não conhece o token \cite{rfc5281_2008}. A cifragem dos quadros Wi-Fi é feita na estação e no AP, com CCMP e chaves estabelecidas pelo \textit{handshake} de quatro mensagens \cite{wpa_supplicant_documentacao,rfc5247_2008}. O transporte RADIUS sobre TLS, também chamado RadSec, é um mecanismo distinto e não foi configurado \cite{rfc6614_2012}; nos ensaios, a conexão com o banco permaneceu no próprio host.
+
+\subsection{Configuração do ambiente}
+A montagem utilizada nos ensaios foi configurada da seguinte forma:
+\begin{itemize}
+\item \textbf{Versões:} Debian 13.5 em WSL2, FreeRADIUS 3.2.7, MariaDB 11.8.6 e Python 3.13.5. Os exemplos de configuração consultados pertencem à linha 3.2.x do FreeRADIUS.
+\item \textbf{Clientes RADIUS:} o arquivo \texttt{clients.conf} cadastra equipamentos, e não usuários finais. Na montagem física, apenas o AP foi cadastrado, com segredo exclusivo e exigência de \texttt{Message-Authenticator}, conforme os avisos de segurança do projeto \cite{freeradius_clients_v3,freeradius_blastradius_2024}.
+\item \textbf{EAP e confiança:} certificado do servidor emitido por uma CA própria do laboratório, com o nome \texttt{radius.tcc.test}, e TLS 1.2. O cliente é configurado com essa CA e com o domínio esperado.
+\item \textbf{Validador e banco:} módulo \texttt{exec} com \texttt{input\_pairs=request}, \texttt{output\_pairs=reply} e \texttt{shell\_escape=yes}; banco em UTC, com usuário SQL próprio do laboratório e índice único sobre a impressão do token.
+\end{itemize}
+Senhas, tokens ativos e chaves privadas foram mantidos fora das evidências compartilhadas.
+
+\subsection{Autorização, sessões e accounting}
+Autenticar uma credencial, autorizar acesso e registrar utilização são operações distintas. A política implementada decide apenas aceitação ou rejeição: não define VLAN, perfil de acesso nem duração de sessão, e o RADIUS Accounting não foi configurado \cite{rfc2866_2000}. A tabela de consumo do token cumpre papel diferente, pois guarda temporariamente os valores já aceitos. A expiração do token afeta somente novas validações; encerrar uma sessão em andamento dependeria de uma política de \texttt{Session-Timeout} enviada pelo servidor e aplicada pelo AP.
+
+O RADIUS sobre UDP distingue ainda a retransmissão de um pacote, que pode ser respondida a partir de cache sem repetir a autenticação \cite{rfc5080_2007}, da apresentação da mesma credencial em uma nova requisição. Este último caso é o tratado pelo controle de primeiro uso.
+
+\section{APLICATIVO ANDROID}
+\label{sec:app}
+O aplicativo apresenta cadastro, edi\c{c}\~ao, remo\c{c}\~ao de dados e exibi\c{c}\~ao do token. A gera\c{c}\~ao usa \texttt{expo-crypto}; a persist\^encia utiliza SecureStore. A migra\c{c}\~ao de perfis antigos grava primeiro no armazenamento protegido e remove a c\'opia do AsyncStorage somente ap\'os sucesso. Uma falha de leitura ou grava\c{c}\~ao \'e apresentada ao usu\'ario e n\~ao autoriza retorno autom\'atico ao armazenamento em texto simples \cite{expo_securestore}.
+
+A Figura~\ref{fig:app-telas} mostra as duas telas principais na versão 1.0.2, com cadastro fictício.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Telas do aplicativo: (a) token com contagem regressiva; (b) formulário de cadastro.}
+\label{fig:app-telas}
+\begin{minipage}[t]{0.36\linewidth}
+\centering
+\fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{figuras/app/app-token.png}}\\[2pt]
+{\footnotesize (a)}
+\end{minipage}\hspace{0.08\linewidth}
+\begin{minipage}[t]{0.36\linewidth}
+\centering
+\fbox{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{figuras/app/app-formulario.png}}\\[2pt]
+{\footnotesize (b)}
+\end{minipage}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), a partir de capturas de tela do aplicativo.}
+\end{figure}
+
+O token exibido mant\'em o instante inicial e a expira\c{c}\~ao da janela em que foi gerado. A interface atualiza o rel\'ogio periodicamente e quando o app retorna ao primeiro plano. Resultados ass\'incronos iniciados antes de uma edi\c{c}\~ao ou troca de janela s\~ao descartados. A a\c{c}\~ao de copiar verifica novamente o hor\'ario, para que o atraso na renderiza\c{c}\~ao n\~ao permita copiar uma credencial vencida.
+
+Esses controles melhoram a consist\^encia da interface, mas o app n\~ao informa se um token j\'a foi consumido pelo servidor. A contagem regressiva representa exclusivamente a validade temporal. Tamb\'em n\~ao h\'a instala\c{c}\~ao de perfil Wi-Fi, sele\c{c}\~ao autom\'atica de m\'etodo EAP ou configura\c{c}\~ao de certificados. A conex\~ao depende de um perfil do sistema operacional preparado para o laborat\'orio.
+
+\chapter{RESULTADOS E DISCUSSÃO}
+Os resultados são apresentados por tipo de ensaio: testes automatizados, ensaios no aparelho, integração em laboratório e acesso pela rede sem fio física. Em seguida, discutem-se a situação dos marcos, a interpretação de segurança, as limitações e a resposta à questão de pesquisa.
+
+O Quadro~\ref{qua:resumo-ensaios} reúne os ensaios realizados e seus resultados.
+
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Resumo dos ensaios realizados.}
+\label{qua:resumo-ensaios}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|X|p{0.13\textwidth}|p{0.21\textwidth}|}
+\hline
+Ensaio & Ambiente & Casos & Resultado \\
+\hline
+Testes unitários do validador & Python, em Windows e Debian, com banco substituído. & 27 & Aprovados. \\
+\hline
+Testes unitários do aplicativo & JavaScript, com armazenamento substituído. & 20 & Aprovados. \\
+\hline
+Ensaios nativos do aplicativo & Samsung SM-S911B, Android 16, versão 1.0.1. & 4 grupos (L11 a L14) & Aprovados; um toque durante a retomada inconclusivo. \\
+\hline
+Verificação da versão 1.0.2 & Mesmo aparelho. & 3 & Aprovados. \\
+\hline
+Integração em laboratório & Debian em WSL2, com MariaDB e FreeRADIUS reais, em loopback. & 15 cenários, em duas rodadas & Aprovados. \\
+\hline
+Virada real de janela & Mesmo laboratório, sem alterar o relógio. & 8 & Aprovados. \\
+\hline
+Acesso Wi-Fi físico & Ponto de acesso WPA2-Enterprise e Android. & 2 execuções & Primeiro acesso aceito em ambas. \\
+\hline
+Reconexão física com token consumido & Mesma montagem física. & 1 & Rejeitada, como previsto. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+\section{TESTES AUTOMATIZADOS}
+A suíte Python reúne 27 testes e a suíte JavaScript, 20; todos foram aprovados, e a suíte Python foi executada em Windows e em Debian. Os casos cobrem vetores conhecidos, acentuação, CPF formatado, datas inválidas, tolerância temporal, registros legados de \textit{replay}, falha de banco e migração de armazenamento. Um dos testes Python executa o módulo JavaScript utilizado pelo aplicativo e compara os resultados em nove combinações de nomes e horários.
+
+Os limites da tolerância são verificados sem consumir a credencial, para que uma rejeição por reutilização não mascare a fronteira temporal. A janela futura é aceita exatamente trinta segundos antes de seu início e rejeitada um microssegundo antes desse limite; com tolerância zero, apenas a janela corrente é aceita. Os registros estão no diretório \texttt{docs/evidencias/2026-10-25} do repositório de código.
+
+Esses resultados demonstram a concordância das implementações e o comportamento esperado para as entradas testadas, sem constituir demonstração formal de correção. Os testes unitários de banco usam um substituto que reproduz as operações relevantes e falhas selecionadas; a execução com MariaDB real é apresentada na Seção~\ref{sec:resultados-rede}.
+
+\section{ENSAIOS NO APARELHO ANDROID}
+O aplicativo foi compilado como APK de versão 1.0.1, com o JavaScript incorporado e os módulos nativos de armazenamento protegido, criptografia e área de transferência, e instalado em um Samsung SM-S911B com Android 16. O hash do pacote instalado coincide com o do artefato gerado. Os ensaios utilizaram exclusivamente cadastro fictício. O ambiente de compilação e a auditoria de dependências, que registrou alertas de severidade alta na cadeia de ferramentas do Expo, estão documentados junto às evidências.
+
+\subsection{Validação, persistência e cópia}
+O formulário recusou nome incompleto, data inexistente, data futura e CPF incompleto. O perfil foi preservado após encerrar e reabrir o processo; a edição foi testada nos casos salvo e cancelado; a cópia foi conferida por colagem em um campo local; e a remoção foi confirmada após reabertura. Com Wi-Fi e dados móveis desligados, o aplicativo reiniciado gerou o mesmo token calculado pelo Python para a mesma janela, sem que o token fosse consumido no banco.
+
+\subsection{Migração do armazenamento}
+Para avaliar a migração, instalou-se primeiro a versão 1.0.0, salvou-se o perfil fictício e atualizou-se o aplicativo com preservação dos dados. Uma instrumentação somente de leitura, assinada com a mesma chave de laboratório, confirmou a presença da chave legada antes da atualização. Depois da execução da versão 1.0.1, essa chave estava ausente, e a entrada do SecureStore continha texto cifrado e vetor de inicialização, com chave AES no Android Keystore. Após a remoção pelo aplicativo, tanto a chave legada quanto o registro protegido estavam ausentes.
+
+\subsection{Virada de janela e retorno do segundo plano}
+Com o aplicativo em primeiro plano, às 17h09min39s o contador mostrava 21 segundos e expiração às 17h10; às 17h10min03s havia um novo token, com contador de 9 minutos e 57 segundos e expiração às 17h20. Os dois tokens coincidiram com o Python.
+
+Em outro ensaio, o aplicativo permaneceu 610,157 segundos em segundo plano, com o processo preservado. Ao retornar, exibiu o token da janela corrente, igual ao do Python, e o valor copiado e colado em um campo local também coincidiu. A cópia observada ocorreu cerca de dez segundos após a retomada. Uma primeira tentativa de toque, durante a transição de abertura, não teve efeito confirmado; o comportamento nos primeiros instantes da retomada permanece, portanto, inconclusivo.
+
+\subsection{Versão 1.0.2}
+A versão 1.0.2, código de versão 3, mantém o CPF visível no formulário para conferência, sem alterar a regra de geração; os mesmos vetores de teste continuam aprovados. Assinado com a mesma chave de laboratório, o APK foi instalado por atualização no mesmo aparelho, e o hash do pacote instalado coincide com o do artefato gerado. Uma verificação restrita observou o formulário de edição preenchido, com o CPF legível em onze dígitos e sem máscara até nova digitação; o cancelamento da edição sem alteração do cadastro; e a coincidência entre o token exibido e o calculado pelo Python. Os casos L11 a L14 não foram repetidos nessa versão, de modo que os resultados nativos anteriores permanecem associados à versão 1.0.1. Os registros estão em \path{docs/evidencias/2026-11-27/android/}.
+
+\section{INTEGRAÇÃO EM LABORATÓRIO E EVIDÊNCIAS VISUAIS}
+\label{sec:resultados-rede}
+Os quinze cenários de integração foram executados em Debian 13.5 no WSL2, com MariaDB 11.8.6, FreeRADIUS 3.2.7, Python 3.13.5 e o cliente \texttt{eapol\_test} 2.10. Os serviços e as transações eram reais; o cliente de teste realizou o intercâmbio EAP sobre RADIUS em loopback, sem associação a um ponto de acesso físico. O roteiro foi executado em 3 de novembro de 2026 e repetido, com o mesmo resultado, em 19 de novembro, depois de o laboratório ser reinstalado. Os registros estão em \path{docs/evidencias/2026-11-03/network-lab/} e \path{docs/evidencias/2026-11-19/network-lab/}, no repositório de código.
+
+As Figuras~\ref{fig:rede-ambiente} a~\ref{fig:rede-resumo} são capturas de tela produzidas a partir dos registros da primeira rodada. O visualizador utilizado confere o manifesto SHA-256 dos arquivos e exibe trechos dos logs e tabelas derivadas dos resultados; as imagens não tiveram seu conteúdo alterado.
+
+Um ensaio adicional acompanhou uma virada real de janela, sem alterar o relógio do sistema. Oito casos foram aprovados em loopback: primeiro uso e rejeição de repetição por TTLS/PAP; rejeição do token futuro cerca de 40 segundos antes da virada e aceitação cerca de 20 segundos antes, por PAP; aceitação de um novo token por TTLS cerca de dois segundos após a virada e rejeição de sua repetição; e, cerca de 40 segundos após a virada, rejeição de um token anterior nunca consumido e aceitação do token atual do mesmo cadastro. O resultado amplia a evidência temporal obtida pelo protocolo, sem testar o microssegundo do limite de tolerância. Os registros estão em \path{docs/evidencias/2026-11-19/realtime/}.
+
+\subsection{Ambiente e primeiro uso da credencial}
+A Figura~\ref{fig:rede-ambiente} reúne as versões instaladas, a aprovação da configuração por \texttt{freeradius -XC} e a mensagem de inicialização do servidor. O listener PAP utilizou \texttt{127.0.0.1:18130}; o servidor EAP externo, \texttt{127.0.0.1:1812}; e o MariaDB, \texttt{127.0.0.1:3306}. Um banco exclusivo de laboratório recebeu cadastros fictícios novos por cenário. Essa configuração permitiu verificar a cadeia de autenticação sem modificar o roteador doméstico.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Ambiente de laboratório e validação da configuração do FreeRADIUS.}
+\label{fig:rede-ambiente}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig01-ambiente.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), a partir dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+No primeiro uso, \texttt{radtest} recebeu \texttt{Access-Accept} e o banco confirmou uma linha de consumo contendo a impressão SHA-256 da credencial. Uma nova requisição com o mesmo token recebeu \texttt{Access-Reject}, conforme a Figura~\ref{fig:rede-replay}. A observação conjunta da resposta e do registro no banco distingue a autenticação integrada da mera execução local do gerador.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Aceitação do primeiro uso e rejeição de reutilização em nova requisição RADIUS.}
+\label{fig:rede-replay}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig02-primeiro-uso-replay.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), a partir dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+\subsection{Concorrência e falhas do banco}
+O ensaio de concorrência utilizou cinco grupos de oito processos \texttt{radclient}. Cada grupo apresentou simultaneamente uma mesma credencial ainda não consumida, utilizando requisições independentes. Em todos os grupos foram observadas uma aceitação, sete rejeições e uma única linha persistida, totalizando quarenta requisições. A Figura~\ref{fig:rede-concorrencia} apresenta a tabela derivada desses registros. O resultado sustenta a exclusão de usos concorrentes nas condições testadas; a quantidade de requisições não constitui uma medição de capacidade ou de escalabilidade.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Resultados de cinco grupos de oito requisições RADIUS concorrentes.}
+\label{fig:rede-concorrencia}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig03-concorrencia.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), com tabela derivada dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+A Figura~\ref{fig:rede-falhas} sintetiza os casos de falha. A negação do privilégio de inserção, a interrupção do serviço MariaDB e uma senha SQL incorreta produziram rejeição. Após restaurar a condição alterada, a mesma credencial foi aceita, indicando que a falha não havia consumido o token. Em dois casos adicionais, um adaptador de teste encerrou uma conexão real por \texttt{KILL CONNECTION} no instante escolhido: antes ou depois da persistência do commit. Não se tratou de uma captura de perda de pacote TCP; a instrumentação controlou a falha observada pela aplicação, mantendo reais as operações SQL e a transação.
+
+Quando a interrupção ocorreu antes do commit, não houve liberação nem linha persistida, e uma tentativa posterior foi aceita. Quando o commit já havia persistido, o validador também retornou falha, mas o registro permaneceu e a tentativa seguinte foi rejeitada. Esse caso expõe um custo de disponibilidade da política: a credencial pode ser consumida sem que a aplicação confirme a concessão de acesso. O teste de limpeza, registrado no resumo do ensaio, removeu uma linha vencida, preservou uma linha ativa e manteve a rejeição de reutilização dessa credencial ativa.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Rejeições diante de falhas do banco e de interrupções instrumentadas da conexão.}
+\label{fig:rede-falhas}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig04-falhas-banco.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), com tabela derivada dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+\subsection{EAP-TTLS/PAP, confiança no servidor e reconexão}
+O servidor EAP utilizou TLS 1.2, certificado de uma CA local com nome \texttt{radius.tcc.test} e cache de sessão desabilitado. O cliente foi configurado com a CA correspondente, correspondência de nome por \texttt{domain\_match} e PAP como fase interna. A primeira sessão concluiu a autenticação com \texttt{SUCCESS}; uma nova sessão com a mesma credencial já consumida terminou em \texttt{FAILURE}, como mostra a Figura~\ref{fig:rede-ttls}. Assim, o conflito entre uso único e reconexão deixou de ser apenas uma possibilidade prevista no projeto e foi observado no cliente de teste. Esse resultado não representa um ensaio de \textit{roaming}, retomada TLS ou reautenticação em um aparelho Android.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Autenticação EAP-TTLS/PAP e rejeição de nova sessão com token já consumido.}
+\label{fig:rede-ttls}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig05-ttls-reconexao.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), a partir dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+Nos casos de confiança, a CA incorreta causou falha de validação da cadeia, enquanto o nome incorreto produziu \texttt{Domain mismatch}. Os logs do servidor não registraram a senha PAP interna nem a invocação do validador nessas tentativas, e o banco não registrou consumo. Após corrigir a configuração do cliente, a mesma credencial foi aceita. A Figura~\ref{fig:rede-certificados} reúne os erros e as autenticações posteriores. A rejeição esperada constitui êxito do critério de validação; não equivale a falha de implementação. A observação é restrita ao \texttt{eapol\_test}, sem generalização para a configuração de confiança do Android.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Rejeição de CA não confiável e de nome incorreto, seguida de autenticação após correção.}
+\label{fig:rede-certificados}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig06-certificados.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), a partir dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+\subsection{Síntese e alcance dos quinze cenários}
+O Quadro~\ref{qua:cenarios} lista os quinze cenários do roteiro de integração e o critério de aprovação de cada um. A versão atual do roteiro acrescenta uma etapa final de limpeza, que remove os cadastros fictícios criados durante a execução; por não avaliar a autenticação, ela não é contada entre os cenários.
+
+\begin{quadro}[htbp]
+\centering
+\footnotesize
+\SingleSpacing
+\caption{Cenários do roteiro de integração em laboratório.}
+\label{qua:cenarios}
+\begin{tabularx}{\textwidth}{|p{0.05\textwidth}|p{0.31\textwidth}|X|}
+\hline
+N.º & Cenário & Critério de aprovação \\
+\hline
+1 & Configuração do servidor & O FreeRADIUS valida a configuração e inicia os serviços. \\
+\hline
+2 & Primeiro uso e repetição & O primeiro uso é aceito e registrado no banco; a repetição é rejeitada. \\
+\hline
+3 & Requisições concorrentes & Em cada grupo de oito requisições com o mesmo token, uma aceitação, sete rejeições e um único registro. \\
+\hline
+4 & Entradas inválidas & Token incorreto, formato inválido, matrícula ausente e cadastro desconhecido são rejeitados. \\
+\hline
+5 & Limites da tolerância com banco real & Aceitação exatamente no limite de trinta segundos e rejeição imediatamente fora dele. \\
+\hline
+6 & Privilégio de inserção negado & Rejeição sem consumo; após restaurar o privilégio, o mesmo token é aceito. \\
+\hline
+7 & Banco de dados parado & Rejeição sem consumo; após reiniciar o serviço, o mesmo token é aceito. \\
+\hline
+8 & Senha do banco incorreta & Rejeição sem consumo; após corrigir a senha, o mesmo token é aceito. \\
+\hline
+9 & Conexão interrompida antes do commit & Rejeição sem registro; a tentativa seguinte é aceita. \\
+\hline
+10 & Conexão interrompida após o commit & Falha retornada com o registro já persistido; a tentativa seguinte é rejeitada. \\
+\hline
+11 & Limpeza de registros expirados & O registro vencido é removido, o ativo é preservado e sua reutilização continua rejeitada. \\
+\hline
+12 & EAP-TTLS/PAP e nova sessão & A primeira sessão é aceita; uma nova sessão com o mesmo token é rejeitada. \\
+\hline
+13 & CA incorreta no cliente & Falha na validação da cadeia, sem envio da credencial interna e sem consumo. \\
+\hline
+14 & Nome de servidor incorreto & Falha por divergência de domínio, sem envio da credencial interna e sem consumo. \\
+\hline
+15 & Token da janela seguinte & Um novo token é aceito na janela seguinte, com banco real. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+Os quinze cenários atenderam aos critérios definidos, conforme a Figura~\ref{fig:rede-resumo}. Além dos casos ilustrados, foram rejeitados token incorreto, formato inválido, matrícula ausente e cadastro desconhecido. As bordas da tolerância de trinta segundos foram confirmadas com MariaDB real: aceitação exatamente no limite e rejeição um microssegundo fora dele. Esses casos, assim como a aceitação de um novo token na janela seguinte, receberam horários históricos explícitos no validador; não alteraram o relógio do sistema nem mediram a passagem real dessas fronteiras através de RADIUS ou do celular.
+
+\begin{figure}[htbp]
+\centering
+\SingleSpacing
+\caption{Síntese dos quinze cenários de integração e seus critérios de aprovação.}
+\label{fig:rede-resumo}
+\includegraphics[width=\linewidth]{figuras/rede-2026-11-03/fig07-resumo.png}
+\par\smallskip
+\fonte{Elaborada pelo autor (2026), com resumo derivado dos registros do ensaio de 03/11/2026.}
+\end{figure}
+
+A rodada valida a integração dos processos de autenticação no ambiente local. Não comprova associação 802.11, obtenção de endereço por DHCP, transporte de dados pela rede proposta, \textit{roaming} ou operação em uma universidade. Tampouco elimina a previsibilidade do algoritmo baseado em dados pessoais. Os tempos registrados no JSON correspondem à duração de cada cenário, incluindo preparação e rejeições, e não foram tratados como distribuição de latência da autenticação.
+\clearpage
+
+\section{ACESSO WI-FI FÍSICO E RECONEXÃO}
+\label{sec:resultado-fisico}
+Em 21 de novembro de 2026, foi confirmado o primeiro acesso físico do Samsung SM-S911B à rede de convidados do KAON CG3000, configurada com WPA2-Enterprise. O AP utilizou o servidor RADIUS no endereço privado 192.168.0.241, porta UDP 1812, com Debian/WSL2 em modo de rede espelhada e regra de firewall restrita ao AP. O certificado público do laboratório foi instalado no Android na categoria Wi-Fi. A configuração empregada foi EAP-TTLS/PAP, com identidade fictícia e token temporal.
+
+O registro do servidor mostra seis mensagens \texttt{Access-Request}, cinco \texttt{Access-Challenge} e um \texttt{Access-Accept}, sem rejeição nessa negociação. Essas mensagens compõem uma autenticação, não seis testes independentes. Foi negociado TLS 1.2 com a suíte \texttt{ECDHE-RSA-AES128-GCM-SHA256}. O MariaDB apresentou um registro de consumo para a identidade fictícia, com horário de uso 17h20min24s e expiração do registro às 17h30min30s (UTC$-$03), correspondentes a 20h20min24s e 20h30min30s UTC, conforme a consulta ao banco.
+
+Na coleta registrada às 20h21min16s UTC, cerca de um minuto após o consumo do token, o Android informou conexão à rede \texttt{CLARO\_7C127C-IoT} e endereço IPv4 192.168.0.102/24 na interface \texttt{wlan0}. Um teste ICMP vinculado explicitamente à interface \texttt{wlan0} obteve cinco respostas do gateway 192.168.0.1 em cinco solicitações, sem perda. O resultado comprova comunicação local pelo Wi-Fi, sem depender da rede móvel. A atribuição de endereço foi observada no aparelho; não houve captura específica da negociação DHCP.
+
+As evidências sanitizadas, a consulta ao banco e o manifesto SHA-256 estão em \path{docs/evidencias/2026-11-21/physical/}, nos arquivos com prefixo \texttt{L08}. Esse ensaio confirma o primeiro acesso de ponta a ponta na montagem descrita.
+
+Em 27 de novembro de 2026, o acesso físico foi repetido na mesma montagem com a versão 1.0.2 do aplicativo e outro cadastro fictício. O perfil do Android utilizou EAP-TTLS, PAP como fase interna, a CA do laboratório, o domínio \texttt{radius.tcc.test} e TLS 1.2 como versão mínima. Os campos do perfil foram preenchidos com auxílio de automação por USB, e a credencial foi inserida manualmente. O token exibido pelo aplicativo para a janela UTC das 15h30 coincidiu com o calculado pelo Python. O banco registrou um consumo às 15h33min10s UTC, com expiração do registro às 15h40min30s, e a impressão SHA-256 armazenada corresponde à desse token. O Android informou conexão à rede, estado \texttt{COMPLETED} do \textit{supplicant} e endereço IPv4 192.168.0.102/24; cinco solicitações ICMP ao gateway pela interface \texttt{wlan0} foram respondidas, sem perda. Nessa execução, o serviço RADIUS não registrava aceitações em arquivo. A aceitação é inferida do consumo persistido, que só ocorre após a validação, e da conexão estabelecida.
+
+Em seguida, o Wi-Fi do aparelho foi desligado às 15h34min38s UTC e religado cinco segundos depois. O perfil salvo reapresentou a mesma credencial, ainda dentro de sua validade temporal. O servidor registrou cinco rejeições do validador entre 15h34min44s e 15h35min03s UTC, o banco manteve um único registro de consumo e o Android indicou falha de conexão. O conflito entre uso único e reconexão, antes observado apenas com o cliente de teste, foi assim reproduzido na rede física. O registro do servidor não distingue o motivo da rejeição; a atribuição ao consumo prévio decorre de o token ainda estar na janela aceita e de não haver novo registro no banco. As tentativas sucessivas, com intervalo aproximado de cinco segundos, indicam ainda que um perfil com reconexão automática continua apresentando a credencial já consumida. As evidências estão em \path{docs/evidencias/2026-11-27/physical/}.
+
+Permanecem sem execução física a nova conexão após a mudança de janela e as rejeições por CA e domínio incorretos. A instalação do certificado e o sucesso da negociação não substituem esses testes negativos, nem demonstram resistência geral a ataques.
+
+\section{SITUAÇÃO DOS MARCOS E CONTRIBUIÇÕES PARCIAIS}
+\label{sec:situacao-marcos}
+O Quadro~\ref{qua:situacao-marcos} consolida as evidências disponíveis até 27 de novembro de 2026 segundo os critérios da Seção~\ref{sec:marcos}. Inclui os testes nativos, a repetição da integração e a rodada adicional de virada real. O primeiro acesso Wi-Fi físico foi confirmado e a reconexão com token consumido foi rejeitada; a nova conexão após a virada de janela e as rejeições por CA e domínio incorretos no Android permanecem pendentes.
+
+\begin{quadro}[htbp]
+\centering
+\small
+\SingleSpacing
+\caption{Situação dos marcos em 27 de novembro de 2026.}
+\label{qua:situacao-marcos}
+\begin{tabularx}{\textwidth}{|p{0.25\textwidth}|p{0.19\textwidth}|X|}
+\hline
+Marco & Estado & Evidência e pendência principal \\
+\hline
+M0: escopo e ambiente & Parcialmente alcançado & PC, aparelho, WSL espelhado e AP identificados; primeiro acesso físico documentado. \\
+\hline
+M1: Wi-Fi básico & Ensaiado com êxito & Associação, IP e cinco respostas ICMP do gateway via wlan0 no ensaio físico. \\
+\hline
+M2: WPA2-Personal & Planejado & Sem registro dos casos de chave correta e incorreta. \\
+\hline
+M3: app e token & Parcialmente alcançado & 27 testes Python, 20 JavaScript e L11/L13/L14 nativos aprovados; retorno e cópia de L12 observados; toque durante a transição inicial inconclusivo. \\
+\hline
+M4: backend PAP & Ensaiado com êxito & PAP, \textit{replay}, falhas e concorrência confirmados com serviços reais em loopback. \\
+\hline
+M5: Enterprise de referência & Planejado & Referência com credencial fixa e AP não executada; testes TTLS com token não a substituem. \\
+\hline
+M6: Enterprise com token & Parcialmente alcançado & Primeiro acesso físico confirmado e reconexão com token consumido rejeitada; nova janela física e confiança negativa no Android pendentes. \\
+\hline
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{quadro}
+
+M3 sustenta a equivalência entre implementações, e M4 acrescenta evidência de autenticação e persistência reais. O ensaio físico confirma os critérios de conectividade de M1 e o primeiro acesso de M6. Isso não substitui a referência estática de M5 nem os casos negativos de WPA2-Personal de M2. A rejeição da reconexão com token consumido foi observada na rede física. A conclusão de M6 permanece parcial porque reautenticação, nova conexão após a virada de janela e rejeições por confiança incorreta no Android ainda não foram observadas.
+
+\section{PROBLEMAS IDENTIFICADOS E CORREÇÕES}
+Durante o desenvolvimento, a inspeção do código revelou quatro problemas, todos corrigidos e cobertos por testes. Datas em formato ISO e nomes acentuados eram interpretados de forma diferente no cliente e no servidor, o que foi resolvido com uma regra única e vetores de teste compartilhados. No backend, a consulta de usuário podia deixar uma transação aberta e impedir o registro do primeiro uso, o que levou à separação entre a leitura e a transação de consumo. Na integração, os nomes dos atributos entregues pelo FreeRADIUS ao validador e a estrutura do servidor virtual estavam incorretos. No aplicativo, o relógio substituía os metadados do token antes de a nova geração terminar.
+
+\section{INTERPRETAÇÃO DE SEGURANÇA}
+A propriedade diretamente observável é a ausência da senha institucional nas entradas do aplicativo e na validação implementada. Isso evita seu uso direto nesse fluxo, desde que o usuário e a infraestrutura utilizem a credencial prevista. Não foi medida uma redução de incidentes, nem se demonstrou proteção geral contra \textit{phishing}.
+
+O principal resultado crítico é que a credencial de rede atual permanece reproduzível por terceiros que conheçam os atributos de entrada. A curta validade limita o uso de um token isolado, mas não impede a geração de outros. O armazenamento protegido do aplicativo também não resolve o conhecimento prévio ou a obtenção externa desses atributos.
+
+A proteção contra \textit{replay} cria uma propriedade mais restrita: após o registro do primeiro uso, a mesma credencial não é aceita novamente pelo validador. Um atacante que a apresente antes do titular ainda pode obter a primeira aceitação, e o mecanismo pode causar indisponibilidade para o titular, cuja tentativa posterior é rejeitada. Essa diferença entre \textit{replay} e captura em tempo real é coerente com a distinção discutida nas diretrizes de autenticadores \cite{nist_800_63b_2025}.
+
+A evolução de segurança exige substituir os atributos pessoais por um segredo aleatório provisionado ou por uma chave privada associada a certificado. A alteração precisa incluir emissão autenticada, armazenamento, renovação, revogação e recuperação; trocar apenas a função de hash não atende a esses requisitos.
+
+\section{LIMITAÇÕES E VALIDADE DOS RESULTADOS}
+Quanto à validade interna, os testes unitários usam substitutos para o banco e para o armazenamento nativo, que não reproduzem todos os estados reais. Os ensaios com MariaDB real cobrem casos específicos de concorrência e falha: os limites temporais exatos usaram horário controlado, a virada real foi observada em loopback, e os casos de interrupção do commit usaram instrumentação para escolher o instante da falha. O conjunto não é uma exploração exaustiva dos estados de conexão e isolamento.
+
+Os resultados também não são perfeitamente estáveis. Em cinco repetições do roteiro realizadas em 27 de novembro de 2026, o cenário de banco de dados parado foi reprovado em uma: o cliente de teste não recebeu resposta dentro de seu tempo de espera, em vez da rejeição explícita exigida pelo critério. Nenhum acesso foi liberado, e as quatro execuções seguintes foram aprovadas. O episódio indica que, na indisponibilidade do banco, a recusa pode se manifestar como ausência de resposta, a depender dos tempos de espera do validador e do cliente RADIUS; essa causa é inferida, e não foi medida. Os registros estão em \path{docs/evidencias/2026-11-27/network-lab/}.
+
+No aparelho, a presença de texto cifrado, vetor de inicialização e chave no Android Keystore confirma o caminho de persistência exercitado, sem demonstrar resistência a comprometimento do sistema, recuperação forense ou restauração de backup. Como o toque durante a transição de retomada não teve efeito confirmado, não se demonstra a ausência de condições de corrida nesses primeiros instantes.
+
+A validade externa é limitada a uma montagem física e a um aparelho Android, sem amostra de usuários ou condições de carga. Não é possível inferir o desempenho em uma universidade, a experiência de uso em diferentes versões do Android ou a compatibilidade com o \textit{roaming} do eduroam. O processo externo criado pelo módulo \texttt{exec} também introduz um custo que precisa ser medido antes de se discutir escalabilidade.
+
+A adoção operacional permanece condicionada à validação de servidor, à escolha de uma credencial adequada e à política de reconexão. A expiração de dez minutos é um parâmetro de prototipação, sem estudo empírico de usabilidade ou dimensionamento de risco que o justifique como escolha institucional.
+
+\section{RESPOSTA À QUESTÃO DE PESQUISA}
+A questão de pesquisa indagava em que medida uma prova de conceito baseada em credenciais temporárias permite separar a senha institucional do fluxo de autenticação de rede, e quais limitações permanecem.
+
+Os resultados indicam que a separação é realizável sobre a infraestrutura padrão. O aparelho obteve acesso a uma rede WPA2-Enterprise apresentando apenas matrícula e token, o servidor RADIUS validou a credencial por meio de um programa externo, e a senha institucional não participou de nenhuma etapa. Não foi necessário modificar o ponto de acesso nem o sistema operacional do cliente: bastaram a configuração do método EAP-TTLS/PAP e da confiança no servidor.
+
+Permanecem três limitações. A primeira é a origem da credencial: derivada de dados pessoais, pode ser reproduzida por quem os conheça. A segunda é a ausência de vínculo com o dispositivo, que impede a revogação seletiva. A terceira é o conflito entre uso único e reconexão, observado em laboratório e na rede física. As duas primeiras são superadas por credenciais aleatórias emitidas por dispositivo ou por certificados; a terceira requer uma política de sessão. A resposta é, assim, afirmativa quanto à viabilidade da separação e negativa quanto à suficiência do protótipo para uso institucional.
+
+\section{ENSAIOS COMPLEMENTARES}
+Os ensaios ainda necessários seguem os marcos da Seção~\ref{sec:marcos}. Em M2, falta comparar as conexões com chave WPA2-Personal correta e incorreta. Em M5, falta a referência Enterprise com credencial estática, seguida dos casos de senha, CA e nome de servidor incorretos, verificando-se que, nos dois últimos, o cliente interrompe a negociação antes de enviar a credencial interna. Em M6, faltam a nova conexão física após a virada de janela, a reautenticação e os casos negativos de confiança no Android.
+
+Cada caso deve partir de uma credencial ainda não consumida e de um estado conhecido do banco, para que rejeições temporais não se confundam com rejeições por reutilização. Medidas de latência, proporção de aceitação e comportamento sob carga dependem ainda da definição de uma amostra.
+
+\chapter{CONCLUSÃO}
+Este trabalho partiu de um problema recorrente nas universidades: a rede sem fio costuma ser acessada com a mesma senha que protege os demais sistemas institucionais, de modo que uma credencial capturada no Wi-Fi compromete outros serviços. O objetivo foi implementar e avaliar, em nível de prova de conceito, componentes de uma arquitetura de acesso que separe a credencial de rede da senha institucional, identificando as condições para sua integração e suas limitações de segurança.
+
+Para isso, foram desenvolvidos um aplicativo Android, que gera um token válido por dez minutos, e um validador integrado ao FreeRADIUS, que confere o token e impede sua reutilização. Os objetivos específicos foram atendidos no escopo de uma prova de conceito. As duas implementações da regra produziram os mesmos resultados nos testes automatizados; o aplicativo foi exercitado em um aparelho real; a integração foi verificada em quinze cenários de laboratório com banco de dados e servidor RADIUS reais; e o token gerado no aparelho foi aceito em uma rede WPA2-Enterprise física, com a reutilização rejeitada.
+
+Quanto à questão de pesquisa, os resultados mostram que a separação é realizável sobre a infraestrutura padrão: a senha institucional não participou de nenhuma etapa do acesso, e não foi necessário modificar o ponto de acesso nem o sistema operacional do cliente. Mostram também que separar as senhas é uma decisão relevante, mas não suficiente. A credencial do protótipo, derivada de dados pessoais, pode ser reproduzida por quem os conheça; não está vinculada a um dispositivo; e o uso único entra em conflito com a reconexão. O protótipo permanece, portanto, experimental.
+
+As contribuições do trabalho são três. A primeira é uma implementação reprodutível, com código, vetores de teste compartilhados e evidências rastreáveis de cada ensaio. A segunda é a demonstração de que um validador externo pode ser integrado ao FreeRADIUS por EAP-TTLS/PAP, do ensaio local à rede física. A terceira é a delimitação dos requisitos que uma solução operacional precisa atender, com cada limitação observada em ensaio, e não apenas prevista.
+
+\section{TRABALHOS FUTUROS}
+A continuidade do trabalho pode seguir cinco direções:
+\begin{itemize}
+\item substituir a origem da credencial por segredos aleatórios emitidos por dispositivo, com emissão autenticada, renovação e revogação, a exemplo do serviço descrito por \citeonline{decker_2017_device_credentials};
+\item avaliar o EAP-TLS como alternativa, considerando o custo de emissão, renovação e revogação de certificados;
+\item definir a política de reconexão e de sessão, incluindo reautenticação, accounting e limitação de tentativas;
+\item concluir os ensaios físicos pendentes, entre eles a nova conexão após a virada de janela, as rejeições por CA e domínio incorretos no Android e a medição dos tempos de resposta em caso de falha do banco;
+\item avaliar a solução com usuários e na infraestrutura de uma universidade, medindo usabilidade e desempenho.
+\end{itemize}
+
+\SingleSpacing
+\postextual
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+\end{document}
+

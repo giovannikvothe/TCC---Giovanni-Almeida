@@ -1,0 +1,9 @@
+{
+  "zipIntegrity": true,
+  "bundleBytes": 1211300,
+  "bundlePresent": true,
+  "dexFiles": [
+    "classes.dex",
+    "classes2.dex"
+  ]
+}

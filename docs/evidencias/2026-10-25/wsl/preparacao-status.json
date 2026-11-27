@@ -1,0 +1,9 @@
+﻿{
+    "startedAt":  "2026-10-25T15:43:45.2006820-03:00",
+    "status":  "installer_finished_requires_verification",
+    "distribution":  "Debian",
+    "command":  "wsl.exe --install --distribution Debian --no-launch --web-download",
+    "automaticRestart":  false,
+    "exitCode":  0,
+    "finishedAt":  "2026-10-25T15:44:35.3841421-03:00"
+}

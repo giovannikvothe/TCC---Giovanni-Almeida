@@ -1,0 +1,5 @@
+﻿Fri Nov 27 12:34:44 2026 : ERROR: (89) token_validation: ERROR: Program returned code (1) and output 'Reply-Message := "Token invalido"'
+Fri Nov 27 12:34:49 2026 : ERROR: (95) token_validation: ERROR: Program returned code (1) and output 'Reply-Message := "Token invalido"'
+Fri Nov 27 12:34:54 2026 : ERROR: (101) token_validation: ERROR: Program returned code (1) and output 'Reply-Message := "Token invalido"'
+Fri Nov 27 12:34:58 2026 : ERROR: (107) token_validation: ERROR: Program returned code (1) and output 'Reply-Message := "Token invalido"'
+Fri Nov 27 12:35:03 2026 : ERROR: (113) token_validation: ERROR: Program returned code (1) and output 'Reply-Message := "Token invalido"'

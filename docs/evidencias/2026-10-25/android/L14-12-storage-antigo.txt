@@ -1,0 +1,2 @@
+INSTRUMENTATION_RESULT: report={"package":"br.ufjf.wifitoken","versionName":"1.0.0","legacyDatabaseExists":true,"legacyKeyPresent":true,"legacyMatchesFictionalProfile":true,"secureEntryPresent":false,"hasCiphertext":false,"hasIv":false,"fictionalPlaintextInSecureEntry":false,"androidKeystoreAesKeyPresent":false}
+INSTRUMENTATION_CODE: -1

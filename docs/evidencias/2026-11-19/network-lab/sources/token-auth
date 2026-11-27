@@ -1,0 +1,28 @@
+# FreeRADIUS 3.x: servidor PAP de laboratorio, restrito ao loopback.
+# Pode ser referenciado como virtual_server da fase interna TTLS/PAP.
+# Nao processa EAP externo nem PEAP-MSCHAPv2.
+server token-auth {
+    listen {
+        type = auth
+        ipaddr = 127.0.0.1
+        port = 18130
+    }
+
+    authorize {
+        if (!&User-Name || !&User-Password) {
+            reject
+        }
+        if (&User-Name !~ /^[0-9]{1,20}$/ || &User-Password !~ /^[0-9a-fA-F]{64}$/) {
+            reject
+        }
+        update control {
+            Auth-Type := token_validation
+        }
+    }
+
+    authenticate {
+        Auth-Type token_validation {
+            token_validation
+        }
+    }
+}

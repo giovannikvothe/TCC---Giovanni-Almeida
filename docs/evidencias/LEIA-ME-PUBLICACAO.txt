@@ -1,0 +1,25 @@
+Alteracoes feitas nas evidencias para a publicacao do repositorio (27/11/2026)
+
+As evidencias foram preservadas como coletadas, com as excecoes abaixo. Nos casos 1 e 2, o hash
+registrado nos manifestos originais deixa de conferir para os arquivos indicados.
+
+1. Copias do esquema do banco
+   Arquivos: 2026-11-03/network-lab/sources/schema.sql
+             2026-11-19/network-lab/sources/schema.sql
+             2026-11-19/realtime/sources/schema.sql
+   O que mudou: uma linha de exemplo, comentada, trazia nome, CPF e data de nascimento reais.
+   Os tres valores foram substituidos por "<removido>". O restante do arquivo esta intacto.
+   Manifestos afetados: a entrada "sources/schema.sql" de SHA256SUMS.json nas tres pastas.
+
+2. Pacote de fontes verificadas
+   Arquivo: 2026-10-25/fontes-verificadas.zip
+   O que mudou: o pacote nao foi publicado, porque tres dos arquivos internos traziam os mesmos
+   dados reais. Ele continua listado em 2026-10-25/evidencias-sha256.json.
+
+3. Capturas de tela do ensaio fisico de 27/11
+   Arquivos: 2026-11-27/physical/E2E-03-wifi-conectado.png
+             2026-11-27/physical/E2E-04-reconexao-rejeitada.png
+   O que mudou: as imagens foram recortadas para mostrar apenas a rede de teste; a lista de redes
+   vizinhas foi removida. O manifesto dessa pasta foi gerado depois do recorte e confere.
+
+Os dados de cadastro usados nos ensaios sao ficticios. Nenhum resultado foi alterado.

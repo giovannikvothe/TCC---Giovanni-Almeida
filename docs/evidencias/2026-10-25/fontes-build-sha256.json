@@ -1,0 +1,67 @@
+[
+  {
+    "file": "App.js",
+    "sha256": "1E2CFF3904F233AA4E02CFD7ED3CF0A9C19B57EA90341407DBFEC72365710D16",
+    "buildMatches": true
+  },
+  {
+    "file": "app.json",
+    "sha256": "109D53A0604C2081FFCEA19119FB70D1393DAA56E93B6CF94484AF3C8CEDDD3E",
+    "buildMatches": true
+  },
+  {
+    "file": "babel.config.js",
+    "sha256": "2BD9E3AAD41796D64439BDB763DED31C4EC08E93E4E2533612E69721BACACDAB",
+    "buildMatches": true
+  },
+  {
+    "file": "index.js",
+    "sha256": "3CC816440C81DB1B45A7D796C25EE6B45E19CFA2D64F1F934E42B1384C82D90B",
+    "buildMatches": true
+  },
+  {
+    "file": "package.json",
+    "sha256": "1287D617777172A4C1ED6B083169EEE700F694770F12938464E6B6B7F5DAD82E",
+    "buildMatches": true
+  },
+  {
+    "file": "package-lock.json",
+    "sha256": "8969ADA32057AC3E2119B266B149B65005A095DEABEA9F7C02AC047D2CEC1B39",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\components\\TokenDisplay.js",
+    "sha256": "5875EB5D3E68D4F315A87D87F8F72C4878384B7894C557EE484BD631BBB8A19C",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\components\\UserForm.js",
+    "sha256": "9B7FFE4B2C3656F89A8CEAE3206A269A3402F6FC257F3DAF977D17AA443092DE",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\screens\\HomeScreen.js",
+    "sha256": "C7FCDD2CA121FA46079C11A0491854BDE1FA421E3AFBE0D74CABD1B0526D9D9D",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\utils\\profileStorage.js",
+    "sha256": "F04F2751FE977680109333C70FF0AF3A9032BDBC927EC1869ADD0DAB6A85CC0B",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\utils\\storage.js",
+    "sha256": "16E9406316688CA27D6C52A8ECCA66112B22D08E41B32CC9C3270EAB803D0A36",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\utils\\tokenAlgorithm.js",
+    "sha256": "92C59E73DB470CAB37E36A87993DE2FFE750AF4AF08AB69B4B6422612BCE90C2",
+    "buildMatches": true
+  },
+  {
+    "file": "src\\utils\\tokenGenerator.js",
+    "sha256": "C57D0B049EB42249AF7C585B5420D87BD6D8F2D34CDAB18FE04559F54958603F",
+    "buildMatches": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "--version": {
+    "exitCode": 0,
+    "stdout": "Versão do WSL: 3.0.3.0\nVersão do kernel: 6.18.54.1-1\nVersão do WSLg: 1.0.79\nVersão do MSRDC: 1.2.7391\nVersão do Direct3D: 1.611.1-81528511\nVersão do DXCore: 10.0.26100.1-240331-1435.ge-release\nVersão do Windows: 10.0.26200.9711\n",
+    "stderr": ""
+  },
+  "--status": {
+    "exitCode": 0,
+    "stdout": "Versão Padrão: 2\nWSL1 não é compatível com a configuração atual da máquina. \n Habilite o componente opcional \"Windows Subsystem for Linux\" para usar WSL1.\n\nO WSL2 não pode ser iniciado porque a virtualização não está habilitada nesta máquina.\nVerifique se o componente opcional \"Plataforma da Máquina Virtual\" está habilitado e se a virtualização está ativada nas configurações de firmware do computador.\n\nHabilitar a \"Plataforma da Máquina Virtual\" executando: wsl.exe --install --no-distribution\n\nPara obter informações, visite https://aka.ms/enablevirtualization\n",
+    "stderr": ""
+  },
+  "--list --verbose": {
+    "exitCode": 4294967295,
+    "stdout": "Subsistema do Windows para Linux não tem distribuições instaladas.\nVocê pode resolve isso instalando uma distribuição com as instruções abaixo:\n\nUse 'wsl.exe --list --online' para listar distribuições disponíveis\ne 'wsl.exe --install <Distro>' para instalar.\n",
+    "stderr": ""
+  }
+}

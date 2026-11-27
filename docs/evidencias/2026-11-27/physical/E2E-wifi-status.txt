@@ -1,0 +1,2 @@
+﻿Wifi is connected to "CLARO_7C127C-IoT"
+WifiInfo: SSID: "CLARO_7C127C-IoT", BSSID: 02:77:e7:7c:12:83, MAC: <omitido>, IP: /192.168.0.102, Security type: 3, Supplicant state: COMPLETED, Wi-Fi standard: 11n, RSSI: -24

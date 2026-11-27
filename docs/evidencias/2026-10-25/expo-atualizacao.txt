@@ -1,0 +1,38 @@
+› Installing 2 other packages using npm
+› Using ~57.0.31 instead of ~57.0.31 for expo and ~57.0.4 instead of ~57.0.4 for expo-crypto because these versions was explicitly provided. Packages excluded from dependency validation should be listed in expo.install.exclude in package.json. Learn more: https://docs.expo.dev/more/expo-cli/#configuring-dependency-validation
+> npm install
+
+added 10 packages, removed 7 packages, changed 30 packages, and audited 501 packages in 15s
+
+45 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (5 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+› Running npx expo install under the updated expo version
+> expo install expo-crypto@~57.0.4
+› Installing 1 other package using npm
+› Using ~57.0.4 instead of ~57.0.4 for expo-crypto because this version was explicitly provided. Packages excluded from dependency validation should be listed in expo.install.exclude in package.json. Learn more: https://docs.expo.dev/more/expo-cli/#configuring-dependency-validation
+> npm install
+
+changed 1 package, and audited 501 packages in 2s
+
+45 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (5 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.

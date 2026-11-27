@@ -1,0 +1,24 @@
+eap {
+ default_eap_type = ttls
+ timer_expire = 60
+ ignore_unknown_eap_types = no
+ tls-config tls-lab {
+  private_key_file = /opt/wifi-token/lab/certs/server.key
+  certificate_file = /opt/wifi-token/lab/certs/server.pem
+  ca_file = /opt/wifi-token/lab/certs/ca.pem
+  tls_min_version = "1.2"
+  tls_max_version = "1.2"
+  cipher_list = "DEFAULT"
+  ecdh_curve = "prime256v1"
+  cache {
+   enable = no
+  }
+ }
+ ttls {
+  tls = tls-lab
+  default_eap_type = md5
+  copy_request_to_tunnel = no
+  use_tunneled_reply = yes
+  virtual_server = token-auth
+ }
+}

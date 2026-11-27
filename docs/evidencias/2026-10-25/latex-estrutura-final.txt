@@ -1,0 +1,7 @@
+Citations: 36; bibliography entries: 36; unresolved: 0
+Chapters: 6
+Approximate source words: 10759
+TEMPLATE MISSING: hifenizacao.tex
+TEMPLATE MISSING: pretexto.tex
+TEMPLATE MISSING: monografia.cls
+Structural check: PASS (not a compilation)

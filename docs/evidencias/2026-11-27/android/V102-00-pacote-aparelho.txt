@@ -1,0 +1,8 @@
+﻿    versionCode=3 minSdk=24 targetSdk=36
+    versionName=1.0.2
+    lastUpdateTime=2026-11-27 10:59:01
+      firstInstallTime=2026-10-25 15:50:59
+SM-S911B
+16
+36
+1

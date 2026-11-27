@@ -1,0 +1,40 @@
+
+> wifi-token-generator@1.0.1 test
+> node --test tests/*.test.mjs
+
+(node:25152) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Giova/OneDrive/%C3%81rea%20de%20Trabalho/tccproj/tcccc/app/src/utils/profileStorage.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Giova\OneDrive\Área de Trabalho\tccproj\tcccc\app\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ legacy profile is removed only after secure storage succeeds (2.8639ms)
+✔ failed secure write preserves the original profile and surfaces the failure (0.516ms)
+✔ secure read failure cannot fall back to plaintext storage (0.1778ms)
+✔ partial migration is completed on next launch without overwriting newer data (0.164ms)
+✔ corrupt data is reported and can be removed (0.2292ms)
+✔ saving validates data and never persists extra fields (0.2255ms)
+(node:24304) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Giova/OneDrive/%C3%81rea%20de%20Trabalho/tccproj/tcccc/app/src/utils/tokenAlgorithm.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Giova\OneDrive\Área de Trabalho\tccproj\tcccc\app\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ token: ascii (2.5768ms)
+✔ token: iso-date-and-formatted-cpf (0.201ms)
+✔ token: accents-and-spaces (0.1466ms)
+✔ token: decomposed-accents (0.8006ms)
+✔ reject malformed profile 0 (0.3697ms)
+✔ reject malformed profile 1 (0.1286ms)
+✔ reject malformed profile 2 (0.1598ms)
+✔ reject malformed profile 3 (0.2994ms)
+✔ reject malformed profile 4 (0.1664ms)
+✔ reject malformed profile 5 (0.2566ms)
+✔ reject malformed profile 6 (0.1326ms)
+✔ birth dates validate leap days and reject future dates without exceptions (0.2045ms)
+✔ countdown and copy validity belong to the generated token, including clock rollback (0.206ms)
+✔ hyphens and apostrophes have an explicit, deterministic normalization (0.1661ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.0958

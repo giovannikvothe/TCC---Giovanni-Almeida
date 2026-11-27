@@ -1,0 +1,26 @@
+{
+  "recordedUtc": "2026-11-19T18:52:40.8779487Z",
+  "hypervisorPresent": true,
+  "virtualizationFirmwareEnabled": [
+    true
+  ],
+  "lastBoot": "2026-11-19T18:00:36.5000000Z",
+  "ethernetIPv4": [
+    {
+      "IPAddress": "192.168.0.241",
+      "PrefixLength": 24
+    }
+  ],
+  "defaultGateway": [
+    {
+      "NextHop": "192.168.0.1",
+      "InterfaceAlias": "Ethernet"
+    }
+  ],
+  "wslConfigExists": false,
+  "configuredNetworkingMode": "not explicitly configured",
+  "adbAvailable": true,
+  "adbDeviceStates": [
+    "unauthorized"
+  ]
+}

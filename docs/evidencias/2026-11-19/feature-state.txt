@@ -1,0 +1,14 @@
+﻿
+
+FeatureName     : VirtualMachinePlatform
+State           : Enabled
+RestartRequired : Possible
+
+
+
+
+HiberbootEnabled
+----------------
+               1
+
+

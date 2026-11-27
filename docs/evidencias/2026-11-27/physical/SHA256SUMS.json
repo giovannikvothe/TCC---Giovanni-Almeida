@@ -1,0 +1,46 @@
+﻿[
+    {
+        "File":  "E2E-01-app-token.png",
+        "Hash":  "708E34D685861AC28557B00B8A0882C9E485628FFCA4F45B52375162CBD73A8F"
+    },
+    {
+        "File":  "E2E-02-perfil-wifi-sem-senha.png",
+        "Hash":  "AD6C881E5E6999BBB8D62B0E46202D2418BA0538C0A3CF36721078CE707B25A0"
+    },
+    {
+        "File":  "E2E-03-wifi-conectado.png",
+        "Hash":  "6CECA8AB284D500713646A246C90F7EFAF6169D82B14AE693B853B6D9F9EF232"
+    },
+    {
+        "File":  "E2E-04-reconexao-rejeitada.png",
+        "Hash":  "08DEDA605E13A42F6D4CB2BBDA926B3490DCD85CD6B85ADB402ED85B36FF1646"
+    },
+    {
+        "File":  "E2E-address.txt",
+        "Hash":  "91FC73CE72DA1101FDBEA2D7E00C04587C700A86339D0866F0DB27198DE03875"
+    },
+    {
+        "File":  "E2E-gateway-ping.txt",
+        "Hash":  "E3EE20BA8B658762907EE2114F6F3088A3EC63D286213C383F7A07F0C08F6ADE"
+    },
+    {
+        "File":  "E2E-reconexao-radius-log.txt",
+        "Hash":  "2B06A117D1AEC7A59BF3F2B8780AA4B6897EDBC73DD4904E94AE8E85D7168134"
+    },
+    {
+        "File":  "E2E-reconexao-resultado.json",
+        "Hash":  "DC6DB67F3643C2E24DBED37BB0874F9591C882A6001AB5ADC4C22511325973CB"
+    },
+    {
+        "File":  "E2E-rede-padrao.txt",
+        "Hash":  "0F312A159F8F524D735B8F818AAAD3E1A2C28293D0671EA26E0DC7354F48E420"
+    },
+    {
+        "File":  "E2E-resultado.json",
+        "Hash":  "1755A5DC843FC041738ECB50C45C95E5E4E5D9B6E0F44282FF88106712BD9C95"
+    },
+    {
+        "File":  "E2E-wifi-status.txt",
+        "Hash":  "E811C1246A4B91C1525CBECB5E6C60871824124AD9A103E0E60BB935D4CFB068"
+    }
+]

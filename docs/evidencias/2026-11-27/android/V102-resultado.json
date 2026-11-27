@@ -1,0 +1,40 @@
+﻿{
+    "ensaio":  "V102-2026-11-27",
+    "escopo":  "Verificacao nativa restrita do APK 1.0.2; L11-L14 nao repetidos; token nao consumido no servidor",
+    "aparelho":  "Samsung SM-S911B, Android 16/API 36",
+    "pacote":  "br.ufjf.wifitoken 1.0.2 (versionCode 3)",
+    "apk_sha256_aparelho":  "f444009a231d82b4ecf6b1cbda961da1e009889c263b17eb8ea22b4d2a6db826",
+    "apk_sha256_entrega":  "f444009a231d82b4ecf6b1cbda961da1e009889c263b17eb8ea22b4d2a6db826",
+    "apk_coincide":  true,
+    "cadastro":  "ficticio (docs/fixtures/2050, matricula 205003010)",
+    "casos":  [
+                  {
+                      "id":  "V102-01",
+                      "arquivo":  "V102-01-tela-inicial.png",
+                      "relogio_aparelho_utc":  "2026-11-27T15:20:24Z",
+                      "observado":  "Cadastro local exibido; token da janela 15:20Z; contador 9:37; valido ate 12:30 local",
+                      "resultado":  "aprovado"
+                  },
+                  {
+                      "id":  "V102-02",
+                      "arquivo":  "V102-02-edicao-cpf-visivel.png",
+                      "relogio_aparelho_utc":  "2026-11-27T15:20:51Z",
+                      "observado":  "Formulario preenchido; CPF visivel em 11 digitos, sem mascara",
+                      "resultado":  "aprovado; mascara ausente ao reabrir a edicao"
+                  },
+                  {
+                      "id":  "V102-03",
+                      "arquivo":  "V102-03-apos-cancelar.png",
+                      "relogio_aparelho_utc":  "2026-11-27T15:21:04Z",
+                      "observado":  "Edicao cancelada; nome e token inalterados; contador 8:57",
+                      "resultado":  "aprovado"
+                  },
+                  {
+                      "id":  "V102-04",
+                      "observado":  "Token exibido igual ao de server/token_validator.py para a janela 2026-11-27T15:20:00Z",
+                      "token_sha256_prefixo":  "a138af60f058",
+                      "resultado":  "aprovado"
+                  }
+              ],
+    "limites":  "Leitura das telas por captura PNG; uiautomator dump indisponivel (could not get idle state). Sem teste de copia, segundo plano, migracao ou Wi-Fi."
+}

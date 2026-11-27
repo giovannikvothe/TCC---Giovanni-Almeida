@@ -1,0 +1,9 @@
+Sent Access-Request Id 54 from 0.0.0.0:48827 to 127.0.0.1:18130 length 118
+[sensitive line removed]
+	Message-Authenticator = 0x00
+	User-Name = "836954763529"
+[sensitive line removed]
+Received Access-Reject Id 54 from 127.0.0.1:18130 to 127.0.0.1:48827 length 54
+	Message-Authenticator = [hex value masked]
+	Reply-Message = "Token invalido"
+(0) -: Expected Access-Accept got Access-Reject

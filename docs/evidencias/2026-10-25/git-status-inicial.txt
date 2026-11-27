@@ -1,0 +1,45 @@
+ M .gitignore
+ M GUIA_VM_DEBIAN_WINDOWS.md
+ M PROXIMOS_PASSOS.md
+ M SETUP_RAPIDO_VM.md
+ M app/.gitignore
+ M app/App.js
+ M app/README.md
+ M app/src/components/TokenDisplay.js
+ M app/src/components/UserForm.js
+ M app/src/screens/HomeScreen.js
+ M app/src/utils/storage.js
+ M app/src/utils/tokenGenerator.js
+ M server/INSTALACAO.md
+ M server/INSTALAR_MYSQL_KALI.md
+ M server/README.md
+ M server/SETUP_RAPIDO.md
+ M server/TROUBLESHOOTING_MYSQL.md
+ M server/freeradius_config/exec_token_validation.conf
+ M server/freeradius_config/sites-available/token-auth
+ M server/hostapd_config/hostapd.conf.example
+ M server/requirements.txt
+ M server/schema.sql
+ M server/token_validator.py
+ M testeTokenGen.js
+?? .gitattributes
+?? CHANGELOG.md
+?? README.md
+?? STATUS_ATUAL.md
+?? app/BUILD_APK.md
+?? app/app.json
+?? app/index.js
+?? app/package-lock.json
+?? app/package.json
+?? app/src/utils/profileStorage.js
+?? app/src/utils/tokenAlgorithm.js
+?? app/tests/
+?? docs/
+?? scripts/
+?? server/.env.example
+?? server/TESTE_FREERADIUS_RADTEST.md
+?? server/freeradius_wrapper.sh
+?? server/migrations/
+?? server/test_client_parity.py
+?? server/test_token_algorithm.py
+?? test-vectors/

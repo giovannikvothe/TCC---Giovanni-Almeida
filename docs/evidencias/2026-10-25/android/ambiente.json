@@ -1,0 +1,14 @@
+{
+  "manufacturer": "samsung",
+  "model": "SM-S911B",
+  "android": "16",
+  "api": "36",
+  "securityPatch": "2025-11-01",
+  "abis": "arm64-v8a,armeabi-v7a,armeabi",
+  "recordedAt": "2026-10-25T18:50:18.062274+00:00",
+  "androidUser": "0",
+  "deviceUtc": "2026-10-25T18:50:18Z",
+  "autoTime": "1",
+  "autoTimeZone": "1",
+  "initialPackage": ""
+}

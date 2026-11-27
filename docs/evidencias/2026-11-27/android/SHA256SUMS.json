@@ -1,0 +1,22 @@
+﻿[
+    {
+        "File":  "V102-00-pacote-aparelho.txt",
+        "Hash":  "FD75D540CF6F63FF12836FCB36D777C8569B03268EE92F471CA1D6B8049AF7F9"
+    },
+    {
+        "File":  "V102-01-tela-inicial.png",
+        "Hash":  "AC6D337CF0C37318041D2ED19DCBB7BEC805D5966370316E59EAB78CD3BC0394"
+    },
+    {
+        "File":  "V102-02-edicao-cpf-visivel.png",
+        "Hash":  "D8ED8D1F6E99A96554CB5233B64061347315D19DA1A60A78F7B87FC7866790E0"
+    },
+    {
+        "File":  "V102-03-apos-cancelar.png",
+        "Hash":  "8EAFB2B977E4CE370AD4548889A04679425776946F390B44013EE8A93C11F873"
+    },
+    {
+        "File":  "V102-resultado.json",
+        "Hash":  "A9C3BBEBA837EB0189C4666F56C5BD553AFF9EAC62BD0AF515E053974F4E4F16"
+    }
+]

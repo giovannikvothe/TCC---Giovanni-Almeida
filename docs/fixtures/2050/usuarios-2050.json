@@ -1,0 +1,182 @@
+[
+  {
+    "matricula": "205001001",
+    "nome": "Joao Gomes Pereira",
+    "cpf": "56599556140",
+    "data_nascimento": "2004-05-24"
+  },
+  {
+    "matricula": "205001002",
+    "nome": "Joao Dias Ribeiro",
+    "cpf": "65044856665",
+    "data_nascimento": "1999-12-16"
+  },
+  {
+    "matricula": "205001003",
+    "nome": "Elisa Dias Ribeiro",
+    "cpf": "91966668708",
+    "data_nascimento": "2005-08-09"
+  },
+  {
+    "matricula": "205001004",
+    "nome": "Henrique Dias Santos",
+    "cpf": "58359598428",
+    "data_nascimento": "2006-10-28"
+  },
+  {
+    "matricula": "205001005",
+    "nome": "Bruno Dias Oliveira",
+    "cpf": "03076822187",
+    "data_nascimento": "2007-12-06"
+  },
+  {
+    "matricula": "205001006",
+    "nome": "Ana Almeida Ribeiro",
+    "cpf": "36210888496",
+    "data_nascimento": "2004-05-24"
+  },
+  {
+    "matricula": "205001007",
+    "nome": "Ana Dias Souza",
+    "cpf": "50047647434",
+    "data_nascimento": "2004-11-05"
+  },
+  {
+    "matricula": "205001008",
+    "nome": "Joao Martins Santos",
+    "cpf": "95978346267",
+    "data_nascimento": "2006-12-19"
+  },
+  {
+    "matricula": "205001009",
+    "nome": "Henrique Gomes Oliveira",
+    "cpf": "04757737564",
+    "data_nascimento": "2005-11-27"
+  },
+  {
+    "matricula": "205001010",
+    "nome": "Camila Gomes Silva",
+    "cpf": "49623208073",
+    "data_nascimento": "2000-03-24"
+  },
+  {
+    "matricula": "205002001",
+    "nome": "Bruno Barbosa Silva",
+    "cpf": "03872797093",
+    "data_nascimento": "2001-05-17"
+  },
+  {
+    "matricula": "205002002",
+    "nome": "Bruno Ferreira Silva",
+    "cpf": "03826386973",
+    "data_nascimento": "2000-07-14"
+  },
+  {
+    "matricula": "205002003",
+    "nome": "Ana Barbosa Souza",
+    "cpf": "47308221296",
+    "data_nascimento": "2000-01-03"
+  },
+  {
+    "matricula": "205002004",
+    "nome": "Elisa Gomes Oliveira",
+    "cpf": "29050329527",
+    "data_nascimento": "2000-12-08"
+  },
+  {
+    "matricula": "205002005",
+    "nome": "Felipe Dias Pereira",
+    "cpf": "47312789021",
+    "data_nascimento": "1998-10-20"
+  },
+  {
+    "matricula": "205002006",
+    "nome": "Daniel Almeida Ribeiro",
+    "cpf": "02930604522",
+    "data_nascimento": "1999-02-07"
+  },
+  {
+    "matricula": "205002007",
+    "nome": "Joao Barbosa Pereira",
+    "cpf": "34531591798",
+    "data_nascimento": "1998-01-24"
+  },
+  {
+    "matricula": "205002008",
+    "nome": "Gabriela Almeida Oliveira",
+    "cpf": "06396684535",
+    "data_nascimento": "2007-06-22"
+  },
+  {
+    "matricula": "205002009",
+    "nome": "Gabriela Costa Silva",
+    "cpf": "87253460910",
+    "data_nascimento": "2003-03-24"
+  },
+  {
+    "matricula": "205002010",
+    "nome": "Ana Costa Pereira",
+    "cpf": "27092722535",
+    "data_nascimento": "2005-12-07"
+  },
+  {
+    "matricula": "205003001",
+    "nome": "Daniel Gomes Silva",
+    "cpf": "97874784723",
+    "data_nascimento": "1998-04-06"
+  },
+  {
+    "matricula": "205003002",
+    "nome": "Gabriela Almeida Ribeiro",
+    "cpf": "44761123311",
+    "data_nascimento": "1999-12-19"
+  },
+  {
+    "matricula": "205003003",
+    "nome": "Camila Lima Ribeiro",
+    "cpf": "84644825310",
+    "data_nascimento": "2006-07-20"
+  },
+  {
+    "matricula": "205003004",
+    "nome": "Felipe Dias Souza",
+    "cpf": "82168025444",
+    "data_nascimento": "2000-10-05"
+  },
+  {
+    "matricula": "205003005",
+    "nome": "Bruno Martins Silva",
+    "cpf": "05680529009",
+    "data_nascimento": "2003-12-03"
+  },
+  {
+    "matricula": "205003006",
+    "nome": "Gabriela Barbosa Oliveira",
+    "cpf": "89776898998",
+    "data_nascimento": "2003-08-26"
+  },
+  {
+    "matricula": "205003007",
+    "nome": "Gabriela Almeida Pereira",
+    "cpf": "39045224852",
+    "data_nascimento": "2004-11-06"
+  },
+  {
+    "matricula": "205003008",
+    "nome": "Felipe Lima Ribeiro",
+    "cpf": "89381512477",
+    "data_nascimento": "1998-02-23"
+  },
+  {
+    "matricula": "205003009",
+    "nome": "Gabriela Gomes Silva",
+    "cpf": "79464197161",
+    "data_nascimento": "2001-03-02"
+  },
+  {
+    "matricula": "205003010",
+    "nome": "Felipe Barbosa Oliveira",
+    "cpf": "54566125424",
+    "data_nascimento": "2004-01-10"
+  }
+]

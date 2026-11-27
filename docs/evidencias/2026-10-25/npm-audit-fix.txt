@@ -1,0 +1,40 @@
+
+changed 1 package, and audited 501 packages in 3s
+
+45 packages are looking for funding
+  run `npm fund` for details
+
+# npm audit report
+
+node-forge  *
+Severity: high
+node-forge RSA PKCS#1 v1.5 signature verification accepts extra nested DigestAlgorithm elements - https://github.com/advisories/GHSA-86w9-cpqp-85rv
+fix available via `npm audit fix --force`
+Will install expo@44.0.6, which is a breaking change
+node_modules/node-forge
+  @expo/cli  <=0.0.0-canary-20231123-1b19f96-4 || >=0.0.1-canary-20231125-d600e44
+  Depends on vulnerable versions of @expo/code-signing-certificates
+  Depends on vulnerable versions of node-forge
+  Depends on vulnerable versions of zod
+  node_modules/expo/node_modules/@expo/cli
+    expo  >=45.0.0-beta.1
+    Depends on vulnerable versions of @expo/cli
+    node_modules/expo
+  @expo/code-signing-certificates  *
+  Depends on vulnerable versions of node-forge
+  node_modules/@expo/code-signing-certificates
+
+zod  <4.6.6
+Severity: high
+Zod can exhaust memory while validating oversized constrained collections - https://github.com/advisories/GHSA-mrhx-c7xc-m3w5
+fix available via `npm audit fix --force`
+Will install expo@44.0.6, which is a breaking change
+node_modules/zod
+
+5 high severity vulnerabilities
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

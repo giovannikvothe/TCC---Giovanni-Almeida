@@ -1,0 +1,36 @@
+(node:13992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Giova/OneDrive/Documents/TCC%20Final/tccproj/tcccc/app/src/utils/profileStorage.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Giova\OneDrive\Documents\TCC Final\tccproj\tcccc\app\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ legacy profile is removed only after secure storage succeeds (2.5682ms)
+✔ failed secure write preserves the original profile and surfaces the failure (0.5752ms)
+✔ secure read failure cannot fall back to plaintext storage (0.1778ms)
+✔ partial migration is completed on next launch without overwriting newer data (0.1915ms)
+✔ corrupt data is reported and can be removed (0.2059ms)
+✔ saving validates data and never persists extra fields (0.2375ms)
+(node:25244) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Giova/OneDrive/Documents/TCC%20Final/tccproj/tcccc/app/src/utils/tokenAlgorithm.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\Giova\OneDrive\Documents\TCC Final\tccproj\tcccc\app\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ token: ascii (2.9443ms)
+✔ token: iso-date-and-formatted-cpf (0.2027ms)
+✔ token: accents-and-spaces (0.1449ms)
+✔ token: decomposed-accents (0.1236ms)
+✔ reject malformed profile 0 (0.2825ms)
+✔ reject malformed profile 1 (0.109ms)
+✔ reject malformed profile 2 (0.1241ms)
+✔ reject malformed profile 3 (0.1085ms)
+✔ reject malformed profile 4 (0.1252ms)
+✔ reject malformed profile 5 (0.1458ms)
+✔ reject malformed profile 6 (0.1118ms)
+✔ birth dates validate leap days and reject future dates without exceptions (0.1768ms)
+✔ countdown and copy validity belong to the generated token, including clock rollback (0.1824ms)
+✔ hyphens and apostrophes have an explicit, deterministic normalization (0.1559ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.0872

@@ -1,0 +1,260 @@
+7.0.0.1:51164 to 127.0.0.1:1812 length 150
+(69)   User-Name = "anonymous@tcc.test"
+(69)   NAS-IP-Address = 127.0.0.1
+(69)   Calling-Station-Id = "02-00-00-00-00-01"
+(69)   Framed-MTU = 1400
+(69)   NAS-Port-Type = Wireless-802.11
+(69)   Service-Type = Framed-User
+(69)   Connect-Info = "CONNECT 11Mbps 802.11b"
+(69)   EAP-Message = [hex value masked]
+(69)   Message-Authenticator = [hex value masked]
+(69) # Executing section authorize from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(69)   authorize {
+(69) eap: Peer sent EAP Response (code 2) ID 254 length 23
+(69) eap: EAP-Identity reply, returning 'ok' so we can short-circuit the rest of authorize
+(69)     [eap] = ok
+(69)   } # authorize = ok
+(69) Found Auth-Type = eap
+(69) # Executing group from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(69)   authenticate {
+(69) eap: Peer sent packet with method EAP Identity (1)
+(69) eap: Using default_eap_type = TTLS
+(69) eap: Calling submodule eap_ttls to process data
+(69) eap_ttls: (TLS) TTLS -Initiating new session
+(69) eap: Sending EAP Request (code 1) ID 255 length 6
+(69) eap: EAP session adding &reply:State = 0x76bdbc497642a971
+(69)     [eap] = handled
+(69)   } # authenticate = handled
+(69) Using Post-Auth-Type Challenge
+(69) Post-Auth-Type sub-section not found.  Ignoring.
+(69) session-state: Saving cached attributes
+(69)   Framed-MTU = 1014
+(69) Sent Access-Challenge Id 0 from 127.0.0.1:1812 to 127.0.0.1:51164 length 64
+(69)   EAP-Message = 0x01ff00061520
+(69)   Message-Authenticator = [hex value masked]
+(69)   State = [hex value masked]
+(69) Finished request
+(70) Received Access-Request Id 1 from 127.0.0.1:51164 to 127.0.0.1:1812 length 350
+(70)   User-Name = "anonymous@tcc.test"
+(70)   NAS-IP-Address = 127.0.0.1
+(70)   Calling-Station-Id = "02-00-00-00-00-01"
+(70)   Framed-MTU = 1400
+(70)   NAS-Port-Type = Wireless-802.11
+(70)   Service-Type = Framed-User
+(70)   Connect-Info = "CONNECT 11Mbps 802.11b"
+(70)   EAP-Message = [hex value masked]
+(70)   State = [hex value masked]
+(70)   Message-Authenticator = [hex value masked]
+(70) Restoring &session-state
+(70)   &session-state:Framed-MTU = 1014
+(70) # Executing section authorize from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(70)   authorize {
+(70) eap: Peer sent EAP Response (code 2) ID 255 length 205
+(70) eap: Continuing tunnel setup
+(70)     [eap] = ok
+(70)   } # authorize = ok
+(70) Found Auth-Type = eap
+(70) # Executing group from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(70)   authenticate {
+(70) eap: Removing EAP session with state 0x76bdbc497642a971
+(70) eap: Previous EAP request found for state 0x76bdbc497642a971, released from the list
+(70) eap: Peer sent packet with method EAP TTLS (21)
+(70) eap: Calling submodule eap_ttls to process data
+(70) eap_ttls: Authenticate
+(70) eap_ttls: (TLS) EAP Got final fragment (199 bytes) total 199
+(70) eap_ttls: WARNING: (TLS) EAP Total received record fragments (199 bytes), does not equal expected expected data length (0 bytes)
+(70) eap_ttls: (TLS) EAP Done initial handshake
+(70) eap_ttls: (TLS) TTLS - Handshake state - before SSL initialization
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server before SSL initialization
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server before SSL initialization
+(70) eap_ttls: (TLS) TTLS - recv TLS 1.3 Handshake, ClientHello
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server SSLv3/TLS read client hello
+(70) eap_ttls: (TLS) TTLS - send TLS 1.2 Handshake, ServerHello
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server SSLv3/TLS write server hello
+(70) eap_ttls: (TLS) TTLS - send TLS 1.2 Handshake, Certificate
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server SSLv3/TLS write certificate
+(70) eap_ttls: (TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server SSLv3/TLS write key exchange
+(70) eap_ttls: (TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone
+(70) eap_ttls: (TLS) TTLS - Handshake state - Server SSLv3/TLS write server done
+(70) eap_ttls: (TLS) TTLS - Server : Need to read more data: SSLv3/TLS write server done
+(70) eap_ttls: (TLS) TTLS - In Handshake Phase
+(70) eap: Sending EAP Request (code 1) ID 0 length 1020
+(70) eap: EAP session adding &reply:State = 0x76bdbc4977bda971
+(70)     [eap] = handled
+(70)   } # authenticate = handled
+(70) Using Post-Auth-Type Challenge
+(70) Post-Auth-Type sub-section not found.  Ignoring.
+(70) session-state: Saving cached attributes
+(70)   Framed-MTU = 1014
+(70)   TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(70)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(70)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(70)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(70)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(70) Sent Access-Challenge Id 1 from 127.0.0.1:1812 to 127.0.0.1:51164 length 1086
+(70)   EAP-Message = [hex value masked]
+(70)   Message-Authenticator = [hex value masked]
+(70)   State = [hex value masked]
+(70) Finished request
+(71) Received Access-Request Id 2 from 127.0.0.1:51164 to 127.0.0.1:1812 length 151
+(71)   User-Name = "anonymous@tcc.test"
+(71)   NAS-IP-Address = 127.0.0.1
+(71)   Calling-Station-Id = "02-00-00-00-00-01"
+(71)   Framed-MTU = 1400
+(71)   NAS-Port-Type = Wireless-802.11
+(71)   Service-Type = Framed-User
+(71)   Connect-Info = "CONNECT 11Mbps 802.11b"
+(71)   EAP-Message = 0x020000061500
+(71)   State = [hex value masked]
+(71)   Message-Authenticator = [hex value masked]
+(71) Restoring &session-state
+(71)   &session-state:Framed-MTU = 1014
+(71)   &session-state:TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(71)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(71)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(71)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(71)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(71) # Executing section authorize from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(71)   authorize {
+(71) eap: Peer sent EAP Response (code 2) ID 0 length 6
+(71) eap: Continuing tunnel setup
+(71)     [eap] = ok
+(71)   } # authorize = ok
+(71) Found Auth-Type = eap
+(71) # Executing group from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(71)   authenticate {
+(71) eap: Removing EAP session with state 0x76bdbc4977bda971
+(71) eap: Previous EAP request found for state 0x76bdbc4977bda971, released from the list
+(71) eap: Peer sent packet with method EAP TTLS (21)
+(71) eap: Calling submodule eap_ttls to process data
+(71) eap_ttls: Authenticate
+(71) eap_ttls: (TLS) Peer ACKed our handshake fragment
+(71) eap: Sending EAP Request (code 1) ID 1 length 1020
+(71) eap: EAP session adding &reply:State = 0x76bdbc4974bca971
+(71)     [eap] = handled
+(71)   } # authenticate = handled
+(71) Using Post-Auth-Type Challenge
+(71) Post-Auth-Type sub-section not found.  Ignoring.
+(71) session-state: Saving cached attributes
+(71)   Framed-MTU = 1014
+(71)   TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(71)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(71)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(71)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(71)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(71) Sent Access-Challenge Id 2 from 127.0.0.1:1812 to 127.0.0.1:51164 length 1086
+(71)   EAP-Message = [hex value masked]
+(71)   Message-Authenticator = [hex value masked]
+(71)   State = [hex value masked]
+(71) Finished request
+(72) Received Access-Request Id 3 from 127.0.0.1:51164 to 127.0.0.1:1812 length 151
+(72)   User-Name = "anonymous@tcc.test"
+(72)   NAS-IP-Address = 127.0.0.1
+(72)   Calling-Station-Id = "02-00-00-00-00-01"
+(72)   Framed-MTU = 1400
+(72)   NAS-Port-Type = Wireless-802.11
+(72)   Service-Type = Framed-User
+(72)   Connect-Info = "CONNECT 11Mbps 802.11b"
+(72)   EAP-Message = 0x020100061500
+(72)   State = [hex value masked]
+(72)   Message-Authenticator = [hex value masked]
+(72) Restoring &session-state
+(72)   &session-state:Framed-MTU = 1014
+(72)   &session-state:TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(72)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(72)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(72)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(72)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(72) # Executing section authorize from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(72)   authorize {
+(72) eap: Peer sent EAP Response (code 2) ID 1 length 6
+(72) eap: Continuing tunnel setup
+(72)     [eap] = ok
+(72)   } # authorize = ok
+(72) Found Auth-Type = eap
+(72) # Executing group from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(72)   authenticate {
+(72) eap: Removing EAP session with state 0x76bdbc4974bca971
+(72) eap: Previous EAP request found for state 0x76bdbc4974bca971, released from the list
+(72) eap: Peer sent packet with method EAP TTLS (21)
+(72) eap: Calling submodule eap_ttls to process data
+(72) eap_ttls: Authenticate
+(72) eap_ttls: (TLS) Peer ACKed our handshake fragment
+(72) eap: Sending EAP Request (code 1) ID 2 length 83
+(72) eap: EAP session adding &reply:State = 0x76bdbc4975bfa971
+(72)     [eap] = handled
+(72)   } # authenticate = handled
+(72) Using Post-Auth-Type Challenge
+(72) Post-Auth-Type sub-section not found.  Ignoring.
+(72) session-state: Saving cached attributes
+(72)   Framed-MTU = 1014
+(72)   TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(72)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(72)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(72)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(72)   TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(72) Sent Access-Challenge Id 3 from 127.0.0.1:1812 to 127.0.0.1:51164 length 141
+(72)   EAP-Message = [hex value masked]
+(72)   Message-Authenticator = [hex value masked]
+(72)   State = [hex value masked]
+(72) Finished request
+(73) Received Access-Request Id 4 from 127.0.0.1:51164 to 127.0.0.1:1812 length 158
+(73)   User-Name = "anonymous@tcc.test"
+(73)   NAS-IP-Address = 127.0.0.1
+(73)   Calling-Station-Id = "02-00-00-00-00-01"
+(73)   Framed-MTU = 1400
+(73)   NAS-Port-Type = Wireless-802.11
+(73)   Service-Type = Framed-User
+(73)   Connect-Info = "CONNECT 11Mbps 802.11b"
+(73)   EAP-Message = 0x0202000d150015030300020230
+(73)   State = [hex value masked]
+(73)   Message-Authenticator = [hex value masked]
+(73) Restoring &session-state
+(73)   &session-state:Framed-MTU = 1014
+(73)   &session-state:TLS-Session-Information = "(TLS) TTLS - recv TLS 1.3 Handshake, ClientHello"
+(73)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHello"
+(73)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, Certificate"
+(73)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerKeyExchange"
+(73)   &session-state:TLS-Session-Information = "(TLS) TTLS - send TLS 1.2 Handshake, ServerHelloDone"
+(73) # Executing section authorize from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(73)   authorize {
+(73) eap: Peer sent EAP Response (code 2) ID 2 length 13
+(73) eap: Continuing tunnel setup
+(73)     [eap] = ok
+(73)   } # authorize = ok
+(73) Found Auth-Type = eap
+(73) # Executing group from file /opt/wifi-token/lab/raddb/sites-enabled/ttls-lab
+(73)   authenticate {
+(73) eap: Removing EAP session with state 0x76bdbc4975bfa971
+(73) eap: Previous EAP request found for state 0x76bdbc4975bfa971, released from the list
+(73) eap: Peer sent packet with method EAP TTLS (21)
+(73) eap: Calling submodule eap_ttls to process data
+(73) eap_ttls: Authenticate
+(73) eap_ttls: (TLS) EAP Done initial handshake
+(73) eap_ttls: (TLS) TTLS - recv TLS 1.2 Alert, fatal unknown_ca
+(73) eap_ttls: (TLS) TTLS - The client is informing us that it does not recognize the CA used to issue the server certificate.  Please update the client so that it knows about the CA.
+(73) eap_ttls: ERROR: (TLS) TTLS - Alert read:fatal:unknown CA
+(73) eap_ttls: (TLS) TTLS - Server : Need to read more data: error
+(73) eap_ttls: ERROR: (TLS) Failed reading from OpenSSL: error:0A000418:SSL routines::tlsv1 alert unknown ca
+(73) eap_ttls: (TLS) TTLS - In Handshake Phase
+(73) eap_ttls: (TLS) TTLS - Application data.
+(73) eap_ttls: ERROR: (TLS) Cannot continue, as the peer is misbehaving.
+(73) eap_ttls: ERROR: [eaptls process] = fail
+(73) eap: ERROR: Failed continuing EAP TTLS (21) session.  EAP sub-module failed
+(73) eap: Sending EAP Failure (code 4) ID 2 length 4
+(73) eap: Failed in EAP select
+(73)     [eap] = invalid
+(73)   } # authenticate = invalid
+(73) Failed to authenticate the user
+(73) Using Post-Auth-Type Reject
+(73) Post-Auth-Type sub-section not found.  Ignoring.
+(73) Delaying response for 1.000000 seconds
+(50) Cleaning up request packet ID 192 with timestamp +18 due to cleanup_delay was reached
+Waking up in 0.2 seconds.
+Waking up in 0.6 seconds.
+(73) Sending delayed response
+(73) Sent Access-Reject Id 4 from 127.0.0.1:1812 to 127.0.0.1:51164 length 44
+(73)   EAP-Message = 0x04020004
+(73)   Message-Authenticator = [hex value masked]
+Waking up in 0.1 seconds.

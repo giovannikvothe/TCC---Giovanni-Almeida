@@ -1,0 +1,19 @@
+{
+  "data": "2026-10-25",
+  "fonte": "WMI e adaptadores fisicos do Windows",
+  "processador": "AMD Ryzen 7 5700X 8-Core Processor",
+  "virtualizacaoFirmware": true,
+  "slat": true,
+  "hypervisorAtivo": false,
+  "powershellElevado": false,
+  "ramBytes": 34277670912,
+  "espacoLivreCBytes": 615547998208,
+  "adaptadoresFisicos": [
+    "Realtek PCIe GbE Family Controller - Ethernet"
+  ],
+  "wifiFisicoDetectado": false,
+  "infraestruturaLaboratorio": "Autor informou nao ter VM Linux/MariaDB/FreeRADIUS nem AP configurado",
+  "usb": "Autor vai conectar e autorizar; ADB ainda aguardando",
+  "opcaoAutorizada": "WSL com Debian; reiniciar somente depois dos testes do celular",
+  "celularInformado": "Samsung, possivelmente S20; ainda nao confirmado via ADB"
+}

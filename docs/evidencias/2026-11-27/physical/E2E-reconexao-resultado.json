@@ -1,0 +1,10 @@
+﻿{
+    "ensaio":  "E2E-2026-11-27 reconexao",
+    "wifi_desligado_utc":  "2026-11-27T15:34:38Z",
+    "wifi_religado_utc":  "2026-11-27T15:34:43Z",
+    "token":  "mesmo token da janela 15:30Z, consumido as 15:33:10Z; janela ainda valida ate 15:40:30Z com tolerancia",
+    "observado":  "Perfil salvo reapresentou a credencial; 5 rejeicoes \u0027Token invalido\u0027 no radius.log a partir de 12:34:44 local; celular nao reconectou",
+    "banco":  "Continua 1 registro de consumo para 205003010 desde 15:30Z",
+    "estado_celular":  "2026-11-27T15:35:24Z | Wifi is enabled | Wifi is not connected",
+    "limite":  "Rejeicao por consumo previo inferida: token dentro da validade e sem novo registro. Nova conexao apos virada de janela e confianca negativa nao executadas."
+}

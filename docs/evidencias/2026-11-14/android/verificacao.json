@@ -1,0 +1,10 @@
+{
+  "measuredOver600Seconds": true,
+  "allSamplesBackground": true,
+  "sameProcess": true,
+  "automaticClockPreserved": true,
+  "tokenChanged": true,
+  "allComparisonsMatchPython": true,
+  "pastedMatchesDisplay": true,
+  "initialTransitionTap": "inconclusive"
+}

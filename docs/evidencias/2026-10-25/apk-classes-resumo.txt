@@ -1,0 +1,6 @@
+C d 5	6	494	com.facebook.react.modules.clipboard.ClipboardModule
+C d 6	6	531	com.th3rdwave.safeareacontext.SafeAreaContextPackage
+C d 14	15	999	com.reactnativecommunity.asyncstorage.AsyncStorageModule
+C d 13	13	4028	expo.modules.crypto.CryptoModule
+C d 16	18	3479	expo.modules.clipboard.ClipboardModule
+C d 26	27	8533	expo.modules.securestore.SecureStoreModule
